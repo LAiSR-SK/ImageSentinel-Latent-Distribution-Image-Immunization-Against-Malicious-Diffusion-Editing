@@ -13,9 +13,9 @@ ImageSentinel protects images against malicious diffusion-based editing by addin
 - [Running the experiments](#running-the-experiments)
 - [Outputs](#outputs)
 - [Testing](#testing)
-- [Limitations and notes](#limitations-and-notes)
-- [Source provenance](#source-provenance)
-- [Further documentation](#further-documentation)
+#- [Limitations and notes](#limitations-and-notes)
+#- [Source provenance](#source-provenance)
+#- [Further documentation](#further-documentation)
 
 ---
 
