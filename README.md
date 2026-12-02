@@ -151,6 +151,7 @@ Completed valid tasks are reused when a script is rerun. Never run two copies at
 See [`COMPLETE_RUN_GUIDE.html`](COMPLETE_RUN_GUIDE.html) for the full sequence, including which folders to copy between machines and the remaining experiments.
 
 ---
+<!-- 
 
 ## Outputs
 
@@ -209,3 +210,4 @@ The baseline implementations are vendored from their authors' repositories, pinn
 - [`VALIDATION.md`](VALIDATION.md): validation summary
 - [`docs/reviewer_comments.md`](docs/reviewer_comments.md): reviewer comments addressed by these experiments
 - [`docs/archived_guides/`](docs/archived_guides/): guides from earlier versions
+-->
