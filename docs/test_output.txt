@@ -1,0 +1,44 @@
+........................................................................ [ 67%]
+..................................                                       [100%]
+=============================== warnings summary ===============================
+tests/test_flux_layout.py::test_flux_shaped_pca_and_paths[8-pca_minus]
+  /workspace/scratch/fe1776ab8552/checkenv/lib/python3.12/site-packages/matplotlib/_fontconfig_pattern.py:64: PyparsingDeprecationWarning: 'oneOf' deprecated - use 'one_of'
+    prop = Group((name + Suppress("=") + comma_separated(value)) | oneOf(_CONSTANTS))
+
+tests/test_flux_layout.py::test_flux_shaped_pca_and_paths[8-pca_minus]
+tests/test_flux_layout.py::test_flux_shaped_pca_and_paths[8-pca_minus]
+tests/test_flux_layout.py::test_flux_shaped_pca_and_paths[8-pca_minus]
+tests/test_flux_layout.py::test_flux_shaped_pca_and_paths[8-pca_minus]
+tests/test_flux_layout.py::test_flux_shaped_pca_and_paths[8-pca_minus]
+tests/test_flux_layout.py::test_flux_shaped_pca_and_paths[8-pca_minus]
+  /workspace/scratch/fe1776ab8552/checkenv/lib/python3.12/site-packages/matplotlib/_fontconfig_pattern.py:85: PyparsingDeprecationWarning: 'parseString' deprecated - use 'parse_string'
+    parse = parser.parseString(pattern)
+
+tests/test_flux_layout.py::test_flux_shaped_pca_and_paths[8-pca_minus]
+tests/test_flux_layout.py::test_flux_shaped_pca_and_paths[8-pca_minus]
+tests/test_flux_layout.py::test_flux_shaped_pca_and_paths[8-pca_minus]
+tests/test_flux_layout.py::test_flux_shaped_pca_and_paths[8-pca_minus]
+tests/test_flux_layout.py::test_flux_shaped_pca_and_paths[8-pca_minus]
+tests/test_flux_layout.py::test_flux_shaped_pca_and_paths[8-pca_minus]
+  /workspace/scratch/fe1776ab8552/checkenv/lib/python3.12/site-packages/matplotlib/_fontconfig_pattern.py:89: PyparsingDeprecationWarning: 'resetCache' deprecated - use 'reset_cache'
+    parser.resetCache()
+
+tests/test_flux_layout.py::test_flux_shaped_pca_and_paths[8-pca_minus]
+  /workspace/scratch/fe1776ab8552/checkenv/lib/python3.12/site-packages/matplotlib/_mathtext.py:45: PyparsingDeprecationWarning: 'enablePackrat' deprecated - use 'enable_packrat'
+    ParserElement.enablePackrat()
+
+tests/test_pipeline.py::test_all_eight_real_metrics
+tests/test_review_extensions.py::test_removal_real_metrics_preserve_original_quality
+tests/test_review_extensions.py::test_diagnostics_real_tiny_vae_clip_and_real_metrics
+  /workspace/scratch/fe1776ab8552/checkenv/lib/python3.12/site-packages/torchvision/models/_utils.py:208: UserWarning: The parameter 'pretrained' is deprecated since 0.13 and may be removed in the future, please use 'weights' instead.
+    warnings.warn(
+
+tests/test_pipeline.py::test_all_eight_real_metrics
+tests/test_review_extensions.py::test_removal_real_metrics_preserve_original_quality
+tests/test_review_extensions.py::test_diagnostics_real_tiny_vae_clip_and_real_metrics
+  /workspace/scratch/fe1776ab8552/checkenv/lib/python3.12/site-packages/torchvision/models/_utils.py:223: UserWarning: Arguments other than a weight enum or `None` for 'weights' are deprecated since 0.13 and may be removed in the future. The current behavior is equivalent to passing `weights=VGG16_Weights.IMAGENET1K_V1`. You can also use `weights=VGG16_Weights.DEFAULT` to get the most up-to-date weights.
+    warnings.warn(msg)
+
+-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html
+- generated xml file: /workspace/scratch/fe1776ab8552/ImagePatriot_Review_100_v3_6/docs/test_results.xml -
+106 passed, 20 warnings in 32.64s

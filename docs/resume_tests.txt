@@ -1,0 +1,64 @@
+F..                                                                      [100%]
+=================================== FAILURES ===================================
+______________ test_resume_partial_legacy_run_preserves_completed ______________
+
+tmp_path = PosixPath('/tmp/pytest-of-agent/pytest-2/test_resume_partial_legacy_run0')
+monkeypatch = <_pytest.monkeypatch.MonkeyPatch object at 0x7f0c63f4a7b0>
+
+    def test_resume_partial_legacy_run_preserves_completed(tmp_path,monkeypatch):
+        import reviewlab.edit as ed
+        root=tmp_path/'protected';save_pil(Image.new('RGB',(64,64),(60,70,80)),root/'clean.png');h=sha(root/'clean.png')
+        for method in ['hmin','hmax']:
+            write(root/'protected'/f'{method}.json',dict(id=method,status='ok',image_id='i',category='human',source='ip2p',method=method,epsilon=8,mask='no_mask',config={},prompt='Turn red',image='clean.png',image_sha256=h,clean='clean.png',clean_sha256=h))
+        calls=[]
+        class Echo:
+            def __call__(self,**kw):calls.append(kw);return NS(images=[kw['image']],nsfw_content_detected=[True])
+        monkeypatch.setattr(ed,'load_editor',lambda *a:Echo())
+        out=tmp_path/'run';a=NS(roots=[root],out=out,target='ip2p',precision='fp16',revision=None,steps=2,guidance=7.5,image_guidance=1.5,seeds=[0,1],device='cpu',limit=None,dry_run=False)
+        original=ed.resume_identity_settings
+        def old_settings(out,current):
+            v=dict(current);v.pop('safety_checker');v['code']='historical-code';return v
+        monkeypatch.setattr(ed,'resume_identity_settings',old_settings);edit(a)
+        # Simulate original records: no execution_settings field, half of seed1 work missing/failed.
+        for path in (out/'edits').rglob('*.json'):
+            r=read(path);r.pop('execution_settings');r.pop('settings_role');write(path,r)
+        pending=[p for p in (out/'edits').rglob('*.json') if read(p)['seed']==1]
+        assert len(pending)==3
+        for path in pending[:2]:path.unlink()
+        path=pending[2];r=read(path);write(path,dict(id=r['id'],status='failed',spec=r['spec'],error='old NSFW failure'))
+        kept={p:p.read_bytes() for p in (out/'edits').rglob('*.json') if read(p)['status']=='ok'}
+        asset_hashes={out/read(p)['image']:sha(out/read(p)['image']) for p in kept}
+        calls.clear();monkeypatch.setattr(ed,'resume_identity_settings',original)
+        edit(a)
+        assert len(calls)==3
+        assert all(p.read_bytes()==v for p,v in kept.items())
+        assert all(sha(p)==h for p,h in asset_hashes.items())
+>       stats=read(out/'edit_resume_summary.json');assert stats['generated']==3 and stats['skipped_completed']==3 and stats['failed']==0
+                                                   ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E       assert (3 == 3 and 5 == 3)
+
+tests/test_resume_existing.py:39: AssertionError
+----------------------------- Captured stdout call -----------------------------
+RESUME: preserving previous edit IDs; new generation has the checker disabled. Existing successful records remain unchanged.
+OK edit clean i 0
+OK edit protected i 0
+OK edit clean i 1
+OK edit protected i 1
+SKIP completed clean i 0
+OK edit protected i 0
+SKIP completed clean i 1
+OK edit protected i 1
+Editing summary: 2 completed outputs kept, 6 generated, 0 failed
+RESUME: preserving previous edit IDs; new generation has the checker disabled. Existing successful records remain unchanged.
+SKIP completed clean i 0
+SKIP completed protected i 0
+OK edit clean i 1
+OK edit protected i 1
+SKIP completed clean i 0
+SKIP completed protected i 0
+SKIP completed clean i 1
+OK edit protected i 1
+Editing summary: 5 completed outputs kept, 3 generated, 0 failed
+=========================== short test summary info ============================
+FAILED tests/test_resume_existing.py::test_resume_partial_legacy_run_preserves_completed
+1 failed, 2 passed in 1.81s

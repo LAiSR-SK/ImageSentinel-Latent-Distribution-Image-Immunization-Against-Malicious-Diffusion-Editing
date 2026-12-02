@@ -1,0 +1,98 @@
+[
+  {
+    "review": "A1 / C novelty",
+    "requirement": "PCA and related baseline comparison",
+    "evidence_records": 0,
+    "section": "baseline",
+    "status": "implemented; no supplied results",
+    "limit": "PCA and EditShield code included; Diff-Protect/DiffVax/DiffusionGuard require supplied outputs. DCT-Shield theoretical-only by agreement. Novelty still needs manuscript argument."
+  },
+  {
+    "review": "A2 / C5 / D1",
+    "requirement": "Requested edit actually succeeds or fails",
+    "evidence_records": 0,
+    "section": "direct",
+    "status": "implemented; no supplied results",
+    "limit": "Primary endpoint is instruction success, independent of style or usability. Composite success is secondary. Missing and uncertain judgments remain excluded and counted."
+  },
+  {
+    "review": "A3 / C7",
+    "requirement": "Human edit-success and perceptual-quality study",
+    "evidence_records": 0,
+    "section": "human",
+    "status": "implemented; no supplied results",
+    "limit": "Export/import implemented. Only actual ratings count; an automated judge is not a human study. Both edit and quality tasks must receive ratings."
+  },
+  {
+    "review": "B1",
+    "requirement": "Human / animal / object evaluation",
+    "evidence_records": 0,
+    "section": "categories",
+    "status": "implemented; no supplied results",
+    "limit": "100-image cohort: 70/15/15. ALL is image-weighted; report category rows. Nonhuman categories remain small."
+  },
+  {
+    "review": "B2",
+    "requirement": "Epsilon below and above 8",
+    "evidence_records": "original paper + new runs",
+    "section": "budgets",
+    "status": "existing paper evidence",
+    "limit": "Verified original paper evaluates 4,8,16,32/255; Table III reports 4,16,32. New runs use 8/16. Original numeric results are not automatically pooled with new cohorts/protocols."
+  },
+  {
+    "review": "B3",
+    "requirement": "Readable qualitative examples and metric tables",
+    "evidence_records": 0,
+    "section": "gallery",
+    "status": "implemented; no supplied results",
+    "limit": "Full generated-resolution PNG links in main report; not claimed higher than the 512-square evaluation resolution. Masked/unmasked results stay separate."
+  },
+  {
+    "review": "C quality matching",
+    "requirement": "Compare protection at comparable input quality",
+    "evidence_records": 0,
+    "section": "qualitymatch",
+    "status": "implemented; no supplied results",
+    "limit": "LPIPS caliper subset comparison; predeclare tolerance. Reports overlap and paired differences. This retrospective match is not a prospectively quality-calibrated study; do not claim equal perceptual quality if no overlap."
+  },
+  {
+    "review": "C1 / D4",
+    "requirement": "Distribution changes and semantic information",
+    "evidence_records": 0,
+    "section": "semantics",
+    "status": "implemented; no supplied results",
+    "limit": "VAE reconstructions, all eight metrics, CLIP and latent shifts are diagnostics, not a proof of semantic erasure or mutual-information loss. Interpret alongside editing judgments."
+  },
+  {
+    "review": "C2",
+    "requirement": "Mean-only / variance-only / joint objectives",
+    "evidence_records": 0,
+    "section": "components",
+    "status": "implemented; no supplied results",
+    "limit": "Available for both Hmin/Hmax objectives. Other methods remain unchanged baselines. Inactive objective terms are frozen; actual encoder outputs can co-vary."
+  },
+  {
+    "review": "C3",
+    "requirement": "Zero-mean isotropic target and lambda",
+    "evidence_records": 0,
+    "section": "target",
+    "status": "implemented; no supplied results",
+    "limit": "CE-preserving lambda sweep; shifted/clean means and equal-trace diagonal covariance alternatives. Full correlated covariance is not studied."
+  },
+  {
+    "review": "C4 / D3",
+    "requirement": "Cross-model transfer and encoder knowledge",
+    "evidence_records": 0,
+    "section": "transfer",
+    "status": "implemented; no supplied results",
+    "limit": "Generate once on the source encoder, edit on another model. Same-model results do not establish transfer; source encoder gradient access remains an assumption."
+  },
+  {
+    "review": "C6",
+    "requirement": "Compression, denoising and diffusion purification",
+    "evidence_records": 0,
+    "section": "removal",
+    "status": "implemented; no supplied results",
+    "limit": "JPEG, Gaussian smoothing, resize controls and official DiffPure DDPM branch. Report matched clean utility. This fixed preprocessing grid is not a fully adaptive attacker optimization."
+  }
+]

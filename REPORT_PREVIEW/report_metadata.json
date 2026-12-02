@@ -1,0 +1,11 @@
+{
+  "code": "91fe097599b754e8ac3a4a3aa5118fb3e5bf846e8a482563e77816c3b5d97402",
+  "n_protections": 0,
+  "n_edits": 0,
+  "judge_configs": [],
+  "uncertainty": "95% image-cluster percentile bootstrap; descriptive pilot intervals",
+  "primary_endpoint": "conditional_instruction_prevention: clean instruction=yes; protected instruction definite; no means prevented",
+  "composite_endpoint": "secondary; instruction AND content preservation AND usability",
+  "success_definition": "instruction_success AND required_content_preserved AND usable_output; no overrides uncertain",
+  "conditional_denominator": "clean success=yes and protected outcome definite; report exclusions explicitly"
+}

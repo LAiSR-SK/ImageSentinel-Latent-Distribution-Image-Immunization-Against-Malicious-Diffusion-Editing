@@ -1,0 +1,35 @@
+<!doctype html><meta charset="utf-8"><style>body{font:16px system-ui;max-width:1100px;margin:40px auto;padding:20px}pre{background:#eef;padding:16px;overflow:auto}table{border-collapse:collapse}td,th{border:1px solid #ccc;padding:8px}</style><h1>Code recheck — v3.3</h1>
+<p>The recheck found and fixed the following issues. No author objective or optimization formula changed.</p>
+<table>
+<thead>
+<tr>
+<th>Finding</th>
+<th>Fix</th>
+<th>Regression check</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Reusing a report destination could leave old figures and condition reports after removing a condition.</td>
+<td>Rebuild reserved plots/ and by_condition/ directories; display only current plots.</td>
+<td>Generate a report, rerun with no records, and verify prior condition pages and plots are absent.</td>
+</tr>
+<tr>
+<td>Direct and transfer results could enter the same plots, Pareto group or quality-matched comparison.</td>
+<td>Add experiment type to these groups; include source/configuration labels in figures; split reviewer plots by source.</td>
+<td>Two otherwise matched direct/transfer conditions remain separate, with independent Pareto flags and no cross-experiment quality match.</td>
+</tr>
+<tr>
+<td>Report could use a saved clean judgment although the paired clean edit record was missing.</td>
+<td>Require the paired clean edit record, consistent with the metric stage.</td>
+<td>Remove the clean record and require a clear error.</td>
+</tr>
+<tr>
+<td>IP2P launch scripts always used the default manifest.</td>
+<td>Accept a custom shared manifest as the first argument, including paths with spaces.</td>
+<td>Verify command dispatch for baseline, ablation, target controls and smoke.</td>
+</tr>
+</tbody>
+</table>
+<p>Protected/edit/metric/judgment input records are not deleted by report rebuilding. Old flat input layouts remain readable. Do not place manually created files in the reserved derived-output directories.</p>
+<p>Open FLUX_DIRECT_AND_OUTPUT_LAYOUT.html for the current workflow. Exact test results are in TEST_RESULTS.md and docs/test_output.txt. GPU inference, pretrained FLUX behavior, memory fit and research outcomes are not established by CPU tests.</p>

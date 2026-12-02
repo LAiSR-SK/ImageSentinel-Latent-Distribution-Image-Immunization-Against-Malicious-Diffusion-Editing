@@ -1,0 +1,50 @@
+{
+  "reviewlab/edit.py": {
+    "original_sha256": "16e9edf05ab22a0d15f553fdd592e3032b557a217e152ebe76a81110acbd5eea",
+    "logging_sha256": "b8db2ad2a043924d5fd16e4f89ec9e9a668dcb2ddc8a82611efe985476554597"
+  },
+  "reviewlab/diagnostics.py": {
+    "original_sha256": "a9db9e11ce29dfaaaecdc72f43dd0f16ce1dc0cff78f81eac435bb99bcd47827",
+    "logging_sha256": "f688408c4b26c4cac7b9b5688b24adfef7851a0ea8aa415c7ea4954b9a8c62fe"
+  },
+  "reviewlab/removal.py": {
+    "original_sha256": "8acfc0d3c4880b02f0410ef69428136b2ed1db6fab160d2f6a61c81982ba3055",
+    "logging_sha256": "f801c873777a2cc0925c95c821f8d21dd64d8de5f089a6b6fb60f0d6069f31dc"
+  },
+  "reviewlab/metrics.py": {
+    "original_sha256": "6691049b8491f7708dbc8a3f4519bd555f46a9dd00576e42282af8d44d944bab",
+    "logging_sha256": "da34ed8f1a38d6574f221cc9a0c1e568272a8d3c0b9a134e3a284f376ea55bb5"
+  },
+  "reviewlab/__main__.py": {
+    "original_sha256": "70fd3175bc0852a963ade04c14399cb25011d51171dff732dee6214d52811c92",
+    "logging_sha256": "2861bf0836e27a830300002a7f2b6458eaa6f38d3b644c0ca29b0cdb5212dd09"
+  },
+  "reviewlab/common.py": {
+    "original_sha256": "00093041b72243650875b82633ba753c99d8b71183cf7d0a9db39b8785cb1a6e",
+    "logging_sha256": "2d81f0a65984bd5fc87e92dd7087318cb424b570e54488b75c397714f4975250"
+  },
+  "reviewlab/report.py": {
+    "original_sha256": "d8d9eac7bbf0d4114365b6d3ac7c4651f7e8f7db2010171750883683228d2b93",
+    "logging_sha256": "cb47d1c7ee6d8e058fa579dd34d9482e89ba976ddc4b98c084c040d6ffc134e1"
+  },
+  "reviewlab/generate.py": {
+    "original_sha256": "675445ab94b1a787a5664a9c3931df4caf853238092d306bf11d74927c0e6df2",
+    "logging_sha256": "5376d4f92ef19d7b543c77f32251562394b82cac6f88cca9b4800536f7543ef4"
+  },
+  "reviewlab/phase_log.py": {
+    "original_sha256": null,
+    "logging_sha256": "3106716434a5bf2a93bc4493c047d258f9ebc2450c242c4c2d314367a2abb572"
+  },
+  "reviewlab/judge.py": {
+    "original_sha256": "c562c725c3b2fcc8ee766f3c8069edce25269209032e9f7406cde29c70bdfbf6",
+    "logging_sha256": "071eba0dcae674ecc0fd310860f2c3b5a5fbb2d19bd436de5d41498d80b1790b"
+  },
+  "reviewlab/__init__.py": {
+    "original_sha256": "00bb6a3529add0397d944ea4411c8c5ce343dd35386e90628cd89bced83ba6f9",
+    "logging_sha256": "8c5d0fa6fcb227d53e30d1fe503189bc95a7bb124936cefaee8d31dfbd5ea4c3"
+  },
+  "reviewlab/reviewer_report.py": {
+    "original_sha256": "f6393715a46cbc834aeb472218a151f2496f210227e61f1b76e4585f23301ee1",
+    "logging_sha256": "f5bba6d451fae76058f5699b5aba5a88a33b09e72a4764ecaa1681d72c1efec9"
+  }
+}

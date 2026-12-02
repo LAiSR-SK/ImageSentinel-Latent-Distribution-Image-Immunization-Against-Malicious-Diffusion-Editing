@@ -1,0 +1,194 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>ImagePatriot v3.16 — Machine 1 and Machine 2</title><style>
+body{font:16px/1.6 system-ui,sans-serif;color:#203242;background:#f7f9fc;max-width:1060px;margin:32px auto;padding:0 22px}h1{font-size:32px;line-height:1.2}h2{margin-top:38px;border-top:2px solid #d6e1ea;padding-top:24px}h3{margin-top:24px}pre{background:#142b3d;color:#eff7ff;padding:18px;border-radius:8px;overflow:auto;white-space:pre-wrap}code{font-family:ui-monospace,monospace;font-size:.92em}p code,li code,td code{background:#e9eff4;padding:2px 4px}table{border-collapse:collapse;width:100%;margin:18px 0}th,td{text-align:left;border:1px solid #d1dce5;padding:10px;vertical-align:top}th{background:#e7eff6}.note{background:#eaf3fa;border-left:4px solid #247297;padding:16px}.caution{background:#fff1d8;border-left:4px solid #bc7b13;padding:16px}a{color:#086997}summary{font-weight:650;cursor:pointer;padding:12px;background:#e6edf4}details{margin:20px 0}li{margin:8px 0}@media print{body{background:white;margin:0;font-size:11pt}pre{color:black;background:#f1f3f5}details>*{display:block}h2,h3{break-after:avoid}pre,table{break-inside:avoid}}</style></head><body>
+<h1>ImagePatriot v3.16<br>Run Machine 1 and Machine 2</h1>
+<p><strong>Your current position:</strong> Machine 2 has not started ablations. Install this version on both machines, then start the two commands below independently. Neither job waits for the other.</p>
+<table><tr><th>Machine 1 — now</th><th>Machine 2 — now</th></tr><tr><td>Regenerate 13 JPEG objects as PNG, import the missing objects, resume IP2P editing, calculate all eight metrics, write the baseline HTML.</td><td>Start objective/component ablations, followed by target-distribution ablations. Each study generates protections, edits with IP2P, calculates all eight metrics and writes its HTML.</td></tr></table>
+<p><a href="#install">Install</a> · <a href="#machine1">Machine 1</a> · <a href="#machine2">Machine 2</a> · <a href="#exchange">Copy completed folders</a> · <a href="#remaining">Remaining experiments</a> · <a href="#audit">Code audit</a></p>
+<h2 id="install">1. Install on both machines</h2>
+<p>Extract <strong>ImagePatriot_Review_100_v3_16.zip</strong> into a separate folder. Open a terminal inside its <code>ImagePatriot_Review_100_v3_16</code> directory. Run:</p>
+<pre><code>cp -a reviewlab/. /home/ebucher/ImagePatriot_Review_100_v3_7/reviewlab/
+cp -a scripts/. /home/ebucher/ImagePatriot_Review_100_v3_7/scripts/
+cp regenerate_object_png.py repair_object_coverage.py logging_identity.json logging_original_hashes.json COMPLETE_RUN_GUIDE.html /home/ebucher/ImagePatriot_Review_100_v3_7/</code></pre><p>Keep the existing <code>configs/</code>, <code>prepared_study/</code>, <code>runs/</code>, model downloads and Python environment. Do not overwrite those with examples from the ZIP. The project folder keeps its v3_7 name. Install only while no study command/script is running on that machine.</p><p>Then, on each machine:</p><pre><code>cd /home/ebucher/ImagePatriot_Review_100_v3_7
+source .venv/bin/activate
+python -c &quot;import reviewlab; print(reviewlab.__version__)&quot;
+python -m reviewlab verify-sources</code></pre><p>Expect <strong>1.2.16</strong> and <strong>All vendored source hashes match</strong>. Keep this environment active. Do not upgrade packages midway through the study; package/runtime changes can create different result identities.</p>
+<h2 id="machine1">2. Machine 1 — start recovery and resume the baseline</h2>
+<p>The original image/protection folders and <code>configs/existing_folders.json</code> must be available here. The existing <code>runs/existing/</code>, <code>runs/pca/ip2p/</code> and <code>runs/editshield/</code> protection records are required. Run:</p><pre><code>bash scripts/machine1_resume.sh</code></pre><p>This one command performs, in order:</p><ol><li>Check the frozen <strong>70 human + 15 animal + 15 object</strong> manifest.</li><li>Generate <strong>104 PNG protections</strong>: 13 objects × Hmin/Hmax × IP2P/FLUX source encoders × epsilon 8/16. It reuses the two valid PNG objects per condition (16 retained object protections).</li><li>Check all 120 object protections against their saved-pixel budgets and import them into <code>runs/existing/</code>. Original JPEGs stay intact.</li><li>Resume the existing IP2P comparison. Valid completed edits are reused; missing/failed outputs are processed.</li><li>Calculate DSS, GMSD, HaarPSI, LPIPS, PSNR, SRSIM, VIFp and VSI, then create the HTML report.</li></ol>
+<p><strong>Open these outputs:</strong></p><ul><li><code>recovery/object_png/index.html</code> — recovery summary.</li><li><code>object_budget_audit.csv</code> — measured budgets for all 120 object inputs.</li><li><code>reports/comparison/ip2p/index.html</code> — baseline results.</li></ul>
+<p>The 100-image Hmin/Hmax conditions should each have 300 protected edits across seeds 0/1/2, with 13 regenerated inputs identified in their provenance. DiffusionGuard remains human-only. Original optimization settings for retained inputs cannot be inferred from filenames; the report discloses the mixed retained/regenerated cohort.</p>
+<details><summary>If Machine 1 stops, resume from the failed phase</summary><p>The script stops at the first failed command. Use the matching command below with the same environment and folders:</p><pre><code># Object regeneration/import failed:
+bash scripts/machine1_resume.sh recovery
+
+# Editing failed, but recovery completed:
+bash scripts/machine1_resume.sh edit
+
+# Metrics failed, but editing completed:
+bash scripts/machine1_resume.sh metrics
+
+# Only report generation failed:
+bash scripts/machine1_resume.sh report</code></pre><p>Retrying <code>recovery</code> also resumes valid cached generations. If an upstream source asset is damaged, retry its generating phase first. A changed image/configuration or a conflicting earlier import is reported rather than silently combined. The recovery matches the diagnostic-only state you shared; it will not silently replace previously accepted over-budget object records.</p></details>
+<details><summary>Only if the PCA or EditShield source folders are missing/incomplete</summary><p>Use the existing run folders and unchanged baseline settings. Complete these before running the comparison wrapper:</p><pre><code>python -m reviewlab generate --manifest prepared_study/manifest.json --out runs/pca/ip2p --source ip2p --methods pca_minus,pca_plus --epsilon 8 16
+python -m reviewlab generate --manifest prepared_study/manifest.json --out runs/editshield --source ip2p --include-editshield --methods editshield_eot_c_official</code></pre><p>Do not rerun either command in a different folder or change its settings to “resume.” EditShield uses its official unconstrained EOT-C objective; it is not mislabeled as epsilon 8/16.</p></details>
+<h2 id="machine2">3. Machine 2 — start both ablation studies</h2>
+<p>Machine 2 needs the same <code>prepared_study/manifest.json</code> and its clean images. It does <strong>not</strong> need to wait for Machine 1's object repair or imported protections. In the existing project with the environment active, run:</p><pre><code>bash scripts/machine2_ablations.sh</code></pre><p>This runs the two studies sequentially on Machine 2's GPU. Both use IP2P and epsilon 8/16; PCA stays in the baseline comparisons. No PCA ablation is launched.</p>
+<table><tr><th>Study</th><th>Configurations</th><th>Protected images</th><th>Protected edits (3 seeds)</th><th>Metric pairs</th></tr><tr><td>Objective/component</td><td>30</td><td>3,000</td><td>9,000</td><td>12,000</td></tr><tr><td>Target distribution</td><td>20</td><td>2,000</td><td>6,000</td><td>8,000</td></tr></table>
+<p>Counts assume the full 100-image cohort and no failures. Each study also creates up to 300 shared clean edits. The same clean reference may be reused across configurations when image bytes, prompt, seed and editor settings match.</p>
+<p><strong>Open these reports after each study finishes:</strong></p><ul><li><code>reports/objective_ablation/ip2p/index.html</code></li><li><code>reports/target_distribution/ip2p/index.html</code></li></ul>
+<details><summary>What the ablations test</summary><ul><li><strong>Objective/component:</strong> both KL directions, prior versus clean-image reference controls, mean-only/variance-only/joint objective terms, and additional Hmin prior variances.</li><li><strong>Target distribution:</strong> the author CE objective with lambda = 1e-8, 0.01, 0.1, 1 and 10; shifted/clean means; and equal-trace diagonal covariance alternatives.</li><li><strong>Shared optimizer:</strong> the existing 100-step PGD schedule, base step size 1/255, unmasked, with image-derived protection seeds.</li></ul><p>The KL component controls freeze inactive terms in the objective, not the actual encoder output. They use a 1e-8 variance floor on both arguments; author CE floors the predicted variance only. Exact floating-point equivalence is not claimed for very small clean reference variances. These are controlled experiments, not a proof that CE is inherently novel or that semantics have been erased.</p></details>
+<details><summary>Resume Machine 2 after an interruption</summary><p>If the first study was interrupted, rerun:</p><pre><code>bash scripts/machine2_ablations.sh</code></pre><p>If the objective/component study and its report are already complete, resume only the target study:</p><pre><code>bash scripts/machine2_ablations.sh target</code></pre><p>To run only the objective/component study:</p><pre><code>bash scripts/machine2_ablations.sh objective</code></pre><p>Completed valid tasks are reused. The wrapper checks the 100-image manifest and stops on a failed phase; it does not fall back to the bundled pilot manifest. Never run two copies at once on the same GPU.</p></details>
+<h2 id="exchange">4. Copy completed folders when needed</h2>
+<p>Copy whole folders, including JSON records and assets, preserving these relative paths. Keep the source copies. Copy only when the relevant result folders are idle; do not replace active code or outputs.</p>
+<table><tr><th>Direction</th><th>Folders</th><th>When / purpose</th></tr><tr><td>Machine 2 → Machine 1</td><td><code>runs/pca/flux/</code></td><td>Already-completed PCA protections; needed before all-method removal and FLUX→IP2P transfer.</td></tr><tr><td>Machine 2 → Machine 1</td><td><code>runs/objective_ablation/ip2p/</code><br><code>runs/target_distribution/ip2p/</code><br>their matching <code>reports/</code> folders</td><td>After ablations finish; needed before combined semantic diagnostics, judging and reporting.</td></tr><tr><td>Machine 1 → Machine 2</td><td><code>runs/existing/</code><br><code>runs/pca/ip2p/</code><br><code>runs/editshield/</code></td><td>After repair/baseline generation; needed for later FLUX evaluations. Not needed to start ablations.</td></tr></table>
+<p>Keep <code>recovery/object_png/generated/</code> out of comparison/report roots. Its outputs are already imported into <code>runs/existing/</code>; including both would duplicate the recovered protections.</p>
+<details><summary>Later on Machine 2: refresh the FLUX baseline after receiving repaired inputs</summary><p>Run this after Machine 2's ablation scripts have finished and the repaired input folder has been copied:</p><pre><code>python repair_object_coverage.py --sync-only --apply
+python -m reviewlab edit --roots runs/existing runs/pca/flux --out runs/comparison/flux --target flux --precision nf4 --steps 28 --guidance 3.5 --seeds 0 1 2
+python -m reviewlab metrics --roots runs/existing runs/pca/flux runs/comparison/flux --out runs/comparison/flux
+python -m reviewlab report --roots runs/existing runs/pca/flux runs/comparison/flux --out reports/comparison/flux</code></pre><p>Copy refreshed <code>runs/comparison/flux/</code> and <code>reports/comparison/flux/</code> back to Machine 1 for consolidation.</p></details>
+<h2 id="remaining">5. Remaining experiments — after the current jobs</h2>
+<p>Machine 1 can begin removal tests after its baseline and the PCA-FLUX folder copy; it does not wait for the ablations. Combined diagnostics and final judging need the completed ablation folders. Transfer remains the second-to-last model stage, and VLM judging stays last. No human evaluation is scheduled.</p>
+<details><summary>Commands for removal, diagnostics, transfer, judging and final reporting</summary><h2 id="6-run-removal-tests-for-every-method">Removal tests for every method</h2>
+<h3 id="machine1-compression-smoothing-and-resizing">Machine1 — compression, smoothing and resizing</h3>
+<p>Start after Machine 1 finishes its baseline and receives runs/pca/flux from the folder exchange above. This work can run concurrently with Machine 2’s ablations. Include both PCA source models:</p>
+<pre><code class="language-bash">bash scripts/removal_all_methods.sh runs/existing runs/pca/ip2p runs/pca/flux runs/editshield
+</code></pre>
+<p>This applies identity, JPEG95/85/75, Gaussian smoothing0.5/1/1.5, and resize256/384 controls. It then edits with IP2P and calculates the metrics. The script checks that every required method is present.</p>
+<h3 id="machine1-diffusion-purification">Machine1 — diffusion purification</h3>
+<p>Download the official checkpoint once, test one image, then run the sweep:</p>
+<pre><code class="language-bash">mkdir -p pretrained/guided_diffusion
+curl -L --fail https://openaipublic.blob.core.windows.net/diffusion/jul-2021/256x256_diffusion_uncond.pt -o pretrained/guided_diffusion/256x256_diffusion_uncond.pt
+python -m reviewlab remove --roots runs/pca/ip2p --out runs/diffpure_smoke --transforms resize256 diffpure25 --limit 1
+bash scripts/diffpure_all_methods.sh runs/existing runs/pca/ip2p runs/pca/flux runs/editshield
+</code></pre>
+<p>Only run the final command if the smoke succeeds. This uses the authors' DDPM purification branch at levels25/50/100 and purification seed0, with editing seeds0/1/2. The complete grid is large; check early timing before committing to its full duration.</p>
+<h3 id="machine2-evaluate-the-same-removal-inputs-with-flux">Machine2 — evaluate the same removal inputs with FLUX</h3>
+<p>Once removal finishes on machine1, copy the complete <strong><code>runs/removal/common/ip2p/</code> and <code>runs/removal/diffpure/ip2p/</code></strong> folders to machine2, preserving their paths. Then run:</p>
+<pre><code class="language-bash">python -m reviewlab edit --roots runs/removal/common/ip2p runs/removal/diffpure/ip2p --out runs/removal/flux --target flux --precision nf4 --steps 28 --guidance 3.5 --seeds 0 1 2
+python -m reviewlab metrics --roots runs/removal/common/ip2p runs/removal/diffpure/ip2p runs/removal/flux --out runs/removal/flux
+python -m reviewlab report --roots runs/removal/common/ip2p runs/removal/diffpure/ip2p runs/removal/flux --out reports/removal/flux
+</code></pre>
+<p><strong>Outputs:</strong> <code>reports/removal/common/ip2p/index.html</code>, <code>reports/removal/diffpure/ip2p/index.html</code> and <code>reports/removal/flux/index.html</code>.</p>
+<h2 id="7-run-semantic-diagnostics">Semantic diagnostics</h2>
+<p><strong>Machine1 — common IP2P readout for all methods and our ablations:</strong> first receive the two completed ablation roots from Machine 2.</p>
+<pre><code class="language-bash">python -m reviewlab diagnostics --roots runs/existing runs/pca/ip2p runs/pca/flux runs/editshield runs/objective_ablation/ip2p runs/target_distribution/ip2p --out runs/semantic/ip2p --encoder ip2p --latent-seeds 0
+</code></pre>
+<p><strong>Machine2 — common FLUX readout for all baseline methods:</strong></p>
+<pre><code class="language-bash">python -m reviewlab diagnostics --roots runs/existing runs/pca/ip2p runs/pca/flux runs/editshield --out runs/semantic/flux --encoder flux --latent-seeds 0
+</code></pre>
+<p><strong>Outputs:</strong> <code>runs/semantic/ip2p/diagnostics.html</code> and <code>runs/semantic/flux/diagnostics.html</code>, each with per-image and summary CSVs.</p>
+<h2 id="8-run-transfer-tests-second-to-last-model-stage">Transfer — second-to-last model stage</h2>
+<p>The source folders were copied during the folder exchange above. Run these after the ablation, removal and diagnostic studies.</p>
+<p><strong>Machine2 — transfer IP2P PCA and EditShield to FLUX:</strong></p>
+<pre><code class="language-bash">bash scripts/machine2_transfer.sh runs/pca/ip2p runs/editshield
+</code></pre>
+<p>Existing Diff-Protect, DiffusionGuard and DiffVax were already evaluated in the FLUX baseline (refreshed after the object repair). Do not regenerate them for FLUX.</p>
+<p><strong>Machine1 — transfer FLUX PCA to IP2P:</strong></p>
+<pre><code class="language-bash">python -m reviewlab edit --roots runs/pca/flux --out runs/transfer/to_ip2p --target ip2p --precision fp16 --steps 50 --guidance 7.5 --image-guidance 1.5 --seeds 0 1 2
+python -m reviewlab metrics --roots runs/pca/flux runs/transfer/to_ip2p --out runs/transfer/to_ip2p
+python -m reviewlab report --roots runs/pca/flux runs/transfer/to_ip2p --out reports/transfer/to_ip2p
+</code></pre>
+<p><strong>Outputs:</strong> <code>reports/transfer/to_flux/index.html</code> and <code>reports/transfer/to_ip2p/index.html</code>.</p>
+<h2 id="9-run-the-vlm-judge-last-model-stage">VLM judge — last model stage</h2><p><strong>Planned additional experiment:</strong> you requested a masked PCA adaptation before judging. That adaptation is not implemented in this package. Complete its separately prepared generation/editing/metric stage and include its roots in the judge/report commands before starting final judging. The commands below cover the currently implemented unmasked PCA studies and other supplied configurations.</p>
+<p>Wait until the GPU jobs on that machine have finished. First smoke-test the judge:</p>
+<pre><code class="language-bash"># Machine1
+python -m reviewlab judge --roots runs/comparison/ip2p --out runs/judge_smoke/ip2p --quantized --limit 2
+
+# Machine2
+python -m reviewlab judge --roots runs/comparison/flux --out runs/judge_smoke/flux --quantized --limit 2
+</code></pre>
+<p>Check the saved raw replies. Then run the full judge on each machine:</p>
+<pre><code class="language-bash"># Machine1
+python -m reviewlab judge --roots runs/comparison/ip2p runs/transfer/to_ip2p runs/objective_ablation/ip2p runs/target_distribution/ip2p runs/removal/common/ip2p runs/removal/diffpure/ip2p --out runs/judged/machine1 --quantized
+
+# Machine2
+python -m reviewlab judge --roots runs/comparison/flux runs/transfer/to_flux runs/removal/flux --out runs/judged/machine2 --quantized
+</code></pre>
+<p>The default is quantized Qwen3-VL-8B-Instruct. Instruction success, content preservation and usability are separate verdicts. Missing or uncertain judgments do not become successful protection. Automated judgments are not human ratings.</p>
+<h3 id="update-each-study-report-with-the-judgments">Update each study report with the judgments</h3>
+<p>Copy the block for your machine after its judge finishes. The same report paths now include editing-success results.</p>
+<pre><code class="language-bash"># Machine1
+python -m reviewlab report --roots runs/existing runs/pca/ip2p runs/editshield runs/comparison/ip2p runs/judged/machine1 --out reports/comparison/ip2p
+python -m reviewlab report --roots runs/pca/flux runs/transfer/to_ip2p runs/judged/machine1 --out reports/transfer/to_ip2p
+python -m reviewlab report --roots runs/objective_ablation/ip2p runs/judged/machine1 --out reports/objective_ablation/ip2p
+python -m reviewlab report --roots runs/target_distribution/ip2p runs/judged/machine1 --out reports/target_distribution/ip2p
+python -m reviewlab report --roots runs/removal/common/ip2p runs/judged/machine1 --out reports/removal/common/ip2p
+python -m reviewlab report --roots runs/removal/diffpure/ip2p runs/judged/machine1 --out reports/removal/diffpure/ip2p
+</code></pre>
+<pre><code class="language-bash"># Machine2
+python -m reviewlab report --roots runs/existing runs/pca/flux runs/comparison/flux runs/judged/machine2 --out reports/comparison/flux
+python -m reviewlab report --roots runs/pca/ip2p runs/editshield runs/transfer/to_flux runs/judged/machine2 --out reports/transfer/to_flux
+python -m reviewlab report --roots runs/removal/common/ip2p runs/removal/diffpure/ip2p runs/removal/flux runs/judged/machine2 --out reports/removal/flux
+</code></pre>
+<h2 id="10-build-one-complete-report-machine1">Consolidated report — Machine 1</h2>
+<p>Copy these completed folders <strong>from machine2 to machine1</strong>, keeping their relative paths:</p>
+<ul>
+<li><code>runs/comparison/flux/</code></li>
+<li><code>runs/transfer/to_flux/</code></li>
+<li><code>runs/removal/flux/</code></li>
+<li><code>runs/semantic/flux/</code></li>
+<li><code>runs/judged/machine2/</code></li>
+</ul>
+<p>Machine1 already has the other roots from earlier steps. Define the full list once, then create the report:</p>
+<pre><code class="language-bash">RESULT_ROOTS=(
+  runs/existing runs/pca/ip2p runs/pca/flux runs/editshield
+  runs/comparison/ip2p runs/comparison/flux
+  runs/transfer/to_ip2p runs/transfer/to_flux
+  runs/objective_ablation/ip2p runs/target_distribution/ip2p
+  runs/removal/common/ip2p runs/removal/diffpure/ip2p runs/removal/flux
+  runs/semantic/ip2p runs/semantic/flux
+)
+python -m reviewlab report --roots &quot;${RESULT_ROOTS[@]}&quot; runs/judged/machine1 runs/judged/machine2 --out reports/complete --quality-caliper 0.01
+</code></pre>
+<p><strong>Open <code>reports/complete/index.html</code>.</strong> It links to all results. Use the same0.01 quality-matching caliper throughout; do not choose it after viewing outcomes.</p>
+<table>
+<thead>
+<tr>
+<th>Report</th>
+<th>What it shows</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>index.html</code></td>
+<td>All eight metrics, quality/protection figures and examples</td>
+</tr>
+<tr>
+<td><code>condition_index.html</code></td>
+<td>Separate experiment/model/method/epsilon/configuration reports</td>
+</tr>
+<tr>
+<td><code>reviewer_coverage.html</code></td>
+<td>Evidence for each experimental reviewer concern</td>
+</tr>
+<tr>
+<td><code>coverage.csv</code></td>
+<td>Completed, partial and failed saved records</td>
+</tr>
+<tr>
+<td><code>summary.csv</code> and <code>per_image.csv</code></td>
+<td>Aggregates and individual results</td>
+</tr>
+<tr>
+<td><code>quality_matched.csv</code></td>
+<td>Quality-matched pairs, overlap and uncertainty</td>
+</tr>
+<tr>
+<td><code>semantic_edit_link.csv</code></td>
+<td>Diagnostics joined to edit judgments</td>
+</tr>
+</tbody>
+</table>
+<p>Direct, transfer and model-agnostic conditions are separate. Model/method/epsilon are saved in folder paths. Similarity differences alone do not establish that editing failed. The report uses direct instruction judgments for that endpoint.</p>
+</details><h2 id="audit">6. Deep code audit</h2>
+<p><strong>Audit scope:</strong> generation dispatch and author functions, PNG recovery/import, identity and cache reuse, clean/protected edit pairing, eight-metric completeness, objective/target grids, removal pairing, report grouping, and the two machine launch scripts. The existing reviewer comments in <code>docs/reviewer_comments.md</code> were checked against the experiment/report coverage.</p>
+<table><tr><th>Finding</th><th>Action in v3.16</th><th>Why it matters</th></tr>
+<tr><td>A damaged shared clean/original copy could survive a retry.</td><td>Verified atomic copy repair in generation, editing and removal. Valid files are left untouched.</td><td>A completed-looking retry must actually have usable paired assets.</td></tr>
+<tr><td>A success record could pass cache checking without its required image/reference fields.</td><td>Image-backed records require image hashes; protection/edit/diagnostic records also require clean-reference fields.</td><td>Incomplete records are retried or reported, rather than treated as valid results.</td></tr>
+<tr><td>Object category metadata repair could extend to unrelated Hmin/Hmax configurations.</td><td>Restricted to matching unmasked imported baseline configurations and their derived records.</td><td>Masked and separate human-quality configurations stay separate.</td></tr>
+<tr><td>The reviewer component table omitted joint/full ablation controls.</td><td>Included the full objective-control rows beside mean-only and variance-only rows.</td><td>The HTML now exposes the matched control rather than only partial ablations.</td></tr>
+<tr><td>The reviewer report claimed original-paper epsilon results were verified.</td><td>Removed that unsupported verification claim. New runs are 8/16; original epsilon-4 evidence needs manuscript verification.</td><td>Code/report output is not evidence of results absent from the run.</td></tr>
+<tr><td>The machine allocation was confusing and old scripts defaulted to a pilot manifest.</td><td>Added <code>machine1_resume.sh</code> and <code>machine2_ablations.sh</code> with an explicit frozen 70/15/15 check and stop-on-failure behavior.</td><td>The documented commands target the intended 100-image study.</td></tr></table>
+<p>Author source files and mathematical objectives were not changed. Reviewed retry/reporting/metadata changes retain existing scientific cache identities. Unrecognized scientific source changes still change the identity.</p>
+<p><strong>Validation:</strong> 151 tests passed: 148 general CPU tests plus 3 tests exercising real pretrained perceptual metrics, including all eight similarity metrics. The tests include real small randomly initialized VAEs and author objective/gradient checks, synthetic end-to-end recovery/edit/report runs, wrong-pair rejection, corrupted-cache retries, script dispatch and failure stopping. Full pretrained IP2P/FLUX generation, RTX4090 memory fit and the VLM judge were not executed here.</p>
+<details><summary>Scientific interpretation and remaining limitations</summary><ul><li><strong>CE versus KL:</strong> with a fixed reference and matching numerical floors, the implemented CE has gradients proportional to reference→predicted KL. This is not an independent novelty claim. The reference, direction, optimization details and measured quality–protection trade-off need to support the argument.</li><li><strong>Direct editing success:</strong> similarity measures disruption; instruction success comes from the later VLM judgments. Missing/uncertain judgments do not count as successful defense.</li><li><strong>Human evaluation:</strong> excluded by your decision. Automated judging does not satisfy a request for an actual human study; state that limitation.</li><li><strong>13 regenerated objects:</strong> generated with current reviewlab defaults (100 steps, base alpha 1/255, Hmin kappa=1), while 87 inputs per condition are retained. Historic imported optimizer equivalence is not established. Reports disclose this provenance.</li><li><strong>Mean/variance controls:</strong> manipulate the objective terms; the encoder's other outputs can still change. Latent/reconstruction/CLIP diagnostics are proxies, not a proof of semantic erasure.</li><li><strong>Quality matching:</strong> the 0.01 LPIPS caliper gives a retrospective matched subset, not a prospective equal-quality experiment. Keep its overlap/counts and uncertainty visible.</li><li><strong>Removal:</strong> JPEG, Gaussian smoothing, resize and DDPM purification are a fixed preprocessing grid, not a fully optimized adaptive attacker.</li><li><strong>Coverage:</strong> DiffusionGuard is human-only in your supplied data. Compare shared categories and compatible mask settings. DiffVax has no declared epsilon; EditShield remains officially unconstrained.</li><li><strong>Still pending:</strong> the agreed masked PCA adaptation is not implemented. Resolve that stage before final judging. DCT-Shield remains theoretical-only by agreement. No new epsilon-4 run is added.</li></ul></details>
+<h2>Progress and completion</h2><p>Every phase prints START, COMPLETE or FAILED/INTERRUPTED, elapsed time and task counts. ETA is learned from successful pending tasks and is approximate; it excludes cached outputs. Check each output's <code>logs/</code> directory. Generation settings, package versions and output identities remain recorded.</p>
+<p>After editing, <code>edit_resume_summary.json</code> must show zero failed tasks before the next phase. Reports alone do not prove every expected image/configuration exists: inspect the expected counts above, <code>category_coverage.csv</code>, <code>summary.csv</code> and all-eight-metric completeness. Keep the original outputs and source records until final reporting is complete.</p></body></html>

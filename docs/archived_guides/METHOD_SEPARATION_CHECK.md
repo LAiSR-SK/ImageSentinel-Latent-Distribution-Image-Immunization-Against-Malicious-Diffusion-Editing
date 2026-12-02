@@ -1,0 +1,5 @@
+# V3.5 method-separation check
+
+Protected results carry method/model/budget-specific record IDs and asset paths. Edits carry protection IDs; metrics and judgments link by IDs rather than filename. The folder scanner and CSV importer now reject reuse of the same protected path across method/configuration assignments, including resolved symlinks. Exact copies of the same assignment remain resumable. Metrics and reports validate edit labels, input hashes when available, prompts, settings, seeds and paired-clean links. Old records without optional labels remain readable; those missing fields cannot be retrospectively verified.
+
+Regression tests deliberately use same_name.png for Hmin/Hmax, both sources and both budgets. Echo editing checks that each protected image reaches the correct edit record; synthetic opposite judgments check separate report aggregates. Paired clean caching is intentionally shared only for the same input/settings/prompt/seed. No author objective was modified. Actual image content cannot prove the historical algorithm label: the user must supply accurate folder metadata.

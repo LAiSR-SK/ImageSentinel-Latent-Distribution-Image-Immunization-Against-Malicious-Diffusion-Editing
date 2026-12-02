@@ -1,0 +1,43 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>ImagePatriot — Resume editing</title><style>body{font:16px/1.6 system-ui,sans-serif;max-width:920px;margin:35px auto;padding:0 22px;color:#183247}h1,h2{line-height:1.3}h2{margin-top:30px}pre{background:#eef3f7;padding:18px;border-radius:8px;overflow:auto;font-size:14px}code{font-family:ui-monospace,monospace}.note{background:#fff4d9;padding:14px;border-radius:8px}a{color:#12647e}li{margin:6px 0}</style></head><body>
+<h1>Resume editing, then run metrics and the report</h1>
+<p>For your existing project: <code>/home/ebucher/ImagePatriot_Review_100_v3_7</code>.</p>
+<p class="note"><strong>Keep all existing outputs.</strong> Do not repeat image preparation, import or protection generation. Use the same editing output folder and settings as your interrupted run.</p>
+<h2>1. Stop and install the logging update</h2>
+<p>Stop the running command with <strong>Ctrl+C</strong>. Extract the v3.10 ZIP into a separate folder. Open a terminal inside that extracted folder and run:</p>
+<pre><code>cp -a reviewlab/. /home/ebucher/ImagePatriot_Review_100_v3_7/reviewlab/
+cp logging_identity.json logging_original_hashes.json /home/ebucher/ImagePatriot_Review_100_v3_7/</code></pre>
+<p>These commands replace code only. Keep your existing <code>runs/</code>, <code>pilot/</code>, configuration and environment. Use the same project path on each machine, adjusting it only if its actual location differs.</p>
+<h2>Automatic phase logs and ETA</h2>
+<p><strong>Use the same run commands. No extra flag is needed.</strong> Every CLI phase prints a UTC timestamp and START, then COMPLETE, FAILED or INTERRUPTED with elapsed time. While a phase is running, a status line appears every 30 seconds.</p>
+<ul><li>Generation, editing, metrics, removal, diagnostics and judging scan completed records first, then show pending-task progress.</li><li>ETA uses successful task timings from the current invocation. Completed cached tasks are excluded. Method/transform groups use separate timings.</li><li><code>group_eta_seconds</code> estimates remaining work in the current group. <code>eta_seconds</code> estimates all pending task work once every remaining group has a timing sample. Console durations use HH:MM:SS.</li><li>During loading, report creation or before enough samples exist, ETA says <code>estimating</code>. Estimates exclude final output writing and may change with workload and model loading.</li><li>Each invocation saves separate <code>.log</code> and <code>.jsonl</code> files under <code>&lt;--out&gt;/logs/</code>. Commands without <code>--out</code> use <code>./logs/</code>. These contain phase/progress events, not a capture of every third-party console message.</li><li>A killed process or power loss may leave START/RUNNING without a final event. A recorded COMPLETE means the command returned without an exception; dry runs are explicitly marked.</li></ul>
+<p>The logging-only update preserves v3.9 computation IDs through exact verified source-hash aliases. The actual installed source fingerprint is saved in each invocation log. Unrecognized code changes still change the computation identity. The scientific objectives, author code and metric calculations are unchanged.</p>
+<h2>2. Resume editing only</h2>
+<p>In your existing activated environment, enter the project folder:</p>
+<pre><code>cd /home/ebucher/ImagePatriot_Review_100_v3_7</code></pre>
+<p>Rerun the original Step 4 IP2P command:</p>
+<pre><code>python -m reviewlab edit \
+  --roots runs/existing runs/pca/ip2p runs/editshield \
+  --out runs/comparison/ip2p \
+  --target ip2p \
+  --precision fp16 \
+  --steps 50 \
+  --guidance 7.5 \
+  --image-guidance 1.5 \
+  --seeds 0 1 2</code></pre>
+<p>If your original command used different paths or settings, keep those original values. Do not switch to an <code>_unfiltered</code> folder if your completed edits are in <code>runs/comparison/ip2p</code>.</p>
+<ul><li><code>PLAN ... skipped_completed</code>: completed output kept.</li><li><code>OK edit</code>: missing or failed output generated.</li></ul>
+<p><strong>Wait for the final summary to show <code>0 failed</code>.</strong> If it does not, stop here and copy the first <code>FAILED edit ...</code> message. Do not proceed to metrics or reporting yet.</p>
+<h2>3. Run metrics</h2>
+<p>After editing succeeds:</p>
+<pre><code>python -m reviewlab metrics \
+  --roots runs/existing runs/pca/ip2p runs/editshield runs/comparison/ip2p \
+  --out runs/comparison/ip2p</code></pre>
+<p>Wait for this command to finish successfully before continuing.</p>
+<h2>4. Build and open the report</h2>
+<pre><code>python -m reviewlab report \
+  --roots runs/existing runs/pca/ip2p runs/editshield runs/comparison/ip2p \
+  --out reports/comparison/ip2p</code></pre>
+<p>Open <code>reports/comparison/ip2p/index.html</code>. At this stage, similarity metrics are available; judgment-based scores remain pending until the planned VLM stage.</p>
+<p>Then continue to <strong>Step 5: objective and target-distribution ablations</strong> in your main guide.</p>
+</body></html>

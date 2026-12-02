@@ -1,0 +1,32 @@
+........................................................................ [ 66%]
+....................................                                     [100%]
+=============================== warnings summary ===============================
+tests/test_flux_layout.py::test_flux_shaped_pca_and_paths[8-pca_minus]
+  /workspace/scratch/fe1776ab8552/checkenv/lib/python3.12/site-packages/matplotlib/_fontconfig_pattern.py:64: PyparsingDeprecationWarning: 'oneOf' deprecated - use 'one_of'
+    prop = Group((name + Suppress("=") + comma_separated(value)) | oneOf(_CONSTANTS))
+
+tests/test_flux_layout.py::test_flux_shaped_pca_and_paths[8-pca_minus]
+tests/test_flux_layout.py::test_flux_shaped_pca_and_paths[8-pca_minus]
+tests/test_flux_layout.py::test_flux_shaped_pca_and_paths[8-pca_minus]
+tests/test_flux_layout.py::test_flux_shaped_pca_and_paths[8-pca_minus]
+tests/test_flux_layout.py::test_flux_shaped_pca_and_paths[8-pca_minus]
+tests/test_flux_layout.py::test_flux_shaped_pca_and_paths[8-pca_minus]
+  /workspace/scratch/fe1776ab8552/checkenv/lib/python3.12/site-packages/matplotlib/_fontconfig_pattern.py:85: PyparsingDeprecationWarning: 'parseString' deprecated - use 'parse_string'
+    parse = parser.parseString(pattern)
+
+tests/test_flux_layout.py::test_flux_shaped_pca_and_paths[8-pca_minus]
+tests/test_flux_layout.py::test_flux_shaped_pca_and_paths[8-pca_minus]
+tests/test_flux_layout.py::test_flux_shaped_pca_and_paths[8-pca_minus]
+tests/test_flux_layout.py::test_flux_shaped_pca_and_paths[8-pca_minus]
+tests/test_flux_layout.py::test_flux_shaped_pca_and_paths[8-pca_minus]
+tests/test_flux_layout.py::test_flux_shaped_pca_and_paths[8-pca_minus]
+  /workspace/scratch/fe1776ab8552/checkenv/lib/python3.12/site-packages/matplotlib/_fontconfig_pattern.py:89: PyparsingDeprecationWarning: 'resetCache' deprecated - use 'reset_cache'
+    parser.resetCache()
+
+tests/test_flux_layout.py::test_flux_shaped_pca_and_paths[8-pca_minus]
+  /workspace/scratch/fe1776ab8552/checkenv/lib/python3.12/site-packages/matplotlib/_mathtext.py:45: PyparsingDeprecationWarning: 'enablePackrat' deprecated - use 'enable_packrat'
+    ParserElement.enablePackrat()
+
+-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html
+- generated xml file: /workspace/scratch/fe1776ab8552/ImagePatriot_Review_100_v3_8/docs/nsfw_regression_results.xml -
+108 passed, 3 deselected, 14 warnings in 14.75s

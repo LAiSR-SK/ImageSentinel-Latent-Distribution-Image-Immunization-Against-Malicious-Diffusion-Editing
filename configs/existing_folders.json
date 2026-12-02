@@ -1,0 +1,119 @@
+{
+  "clean_root": "/REPLACE/clean",
+  "prompt_root": "/REPLACE/prompts",
+  "sets": [
+    {
+      "method": "hmin",
+      "source_model": "ip2p",
+      "epsilon": 8,
+      "folder": "/REPLACE/hmin/epsilon_8",
+      "pattern": "{category}/{name}",
+      "mask": "no_mask",
+      "categories": [
+        "human",
+        "animal",
+        "object"
+      ]
+    },
+    {
+      "method": "hmax",
+      "source_model": "ip2p",
+      "epsilon": 8,
+      "folder": "/REPLACE/hmax/epsilon_8",
+      "pattern": "{category}/{name}",
+      "mask": "no_mask",
+      "categories": [
+        "human",
+        "animal",
+        "object"
+      ]
+    },
+    {
+      "method": "Diff-Protect",
+      "source_model": "ip2p",
+      "epsilon": 8,
+      "folder": "/REPLACE/Diff-Protect/epsilon_8",
+      "pattern": "{category}/{name}",
+      "mask": "no_mask",
+      "categories": [
+        "human",
+        "animal",
+        "object"
+      ]
+    },
+    {
+      "method": "DiffusionGuard",
+      "source_model": "ip2p",
+      "epsilon": 8,
+      "folder": "/REPLACE/DiffusionGuard/epsilon_8",
+      "pattern": "{category}/{name}",
+      "mask": "mask",
+      "categories": [
+        "human"
+      ]
+    },
+    {
+      "method": "hmin",
+      "source_model": "ip2p",
+      "epsilon": 16,
+      "folder": "/REPLACE/hmin/epsilon_16",
+      "pattern": "{category}/{name}",
+      "mask": "no_mask",
+      "categories": [
+        "human",
+        "animal",
+        "object"
+      ]
+    },
+    {
+      "method": "hmax",
+      "source_model": "ip2p",
+      "epsilon": 16,
+      "folder": "/REPLACE/hmax/epsilon_16",
+      "pattern": "{category}/{name}",
+      "mask": "no_mask",
+      "categories": [
+        "human",
+        "animal",
+        "object"
+      ]
+    },
+    {
+      "method": "Diff-Protect",
+      "source_model": "ip2p",
+      "epsilon": 16,
+      "folder": "/REPLACE/Diff-Protect/epsilon_16",
+      "pattern": "{category}/{name}",
+      "mask": "no_mask",
+      "categories": [
+        "human",
+        "animal",
+        "object"
+      ]
+    },
+    {
+      "method": "DiffusionGuard",
+      "source_model": "ip2p",
+      "epsilon": 16,
+      "folder": "/REPLACE/DiffusionGuard/epsilon_16",
+      "pattern": "{category}/{name}",
+      "mask": "mask",
+      "categories": [
+        "human"
+      ]
+    },
+    {
+      "method": "DiffVax",
+      "source_model": "model_agnostic",
+      "epsilon": null,
+      "folder": "/REPLACE/DiffVax",
+      "pattern": "{category}/{name}",
+      "mask": "no_mask",
+      "categories": [
+        "human",
+        "animal",
+        "object"
+      ]
+    }
+  ]
+}

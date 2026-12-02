@@ -1,0 +1,187 @@
+<!doctype html><meta charset="utf-8"><style>body{font:16px system-ui;max-width:1100px;margin:40px auto;padding:20px}pre{background:#eef;padding:16px;overflow:auto}table{border-collapse:collapse}td,th{border:1px solid #ccc;padding:8px}</style><h1>Code re-audit and execution workflow — v3.1</h1>
+<p><strong>Required first step:</strong> follow <a href="SHARED_IMAGE_SELECTION.html">SHARED_IMAGE_SELECTION.html</a>. Reuse existing immunized images and verify the common 70/15/15 cohort and exact paired clean inputs before launching experiments. The bundled clean-only selection has not been checked against your existing immunized-image coverage.</p>
+<p>The full reviews A–D were checked against the implementation and report outputs. <strong>72 tests passed</strong>, including the new regression checks. This means the implemented CPU/test paths passed; it does not mean the pretrained GPU experiment or human study has already run.</p>
+<h2>Fixes in this re-audit</h2>
+<ol>
+<li>Conflicting judgments for one edited image now raise an error rather than allowing the last record to overwrite the earlier verdict.</li>
+<li>Human-quality summaries keep protection configurations separate, even when method name and epsilon match. Conflicting human-quality records are rejected.</li>
+<li>Known encoder aliases and full model IDs are normalized for source/target comparisons. Unknown sources cannot be credited as verified cross-model transfer.</li>
+<li>The report metadata explicitly distinguishes primary instruction prevention from the secondary composite endpoint. A regression test checks the crucial case: requested edit succeeds, output usability fails. Primary instruction prevention must remain0, even though secondary composite prevention equals1.</li>
+<li>Blinded human forms label image positions explicitly. Author sources, losses, PGD updates, and diffusion sampling mathematics remain unchanged.</li>
+</ol>
+<h2>Reviewer mapping: implementation, purpose, evidence</h2>
+<table>
+<thead>
+<tr>
+<th>Reviewer</th>
+<th>Concern</th>
+<th>What the code does</th>
+<th>Why / limitation</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>A</td>
+<td>Comparison with PCA and relevant encoder defenses</td>
+<td>Exact PCA−/PCA+ source functions; released EditShield EOT-C; imports of existing Diff-Protect, DiffVax and DiffusionGuard; method-completeness checks</td>
+<td>Provides direct comparisons without inventing their objectives. EditShield stays unconstrained; imported baseline budgets stay truthful. DCT-Shield is theoretical-only by agreement.</td>
+</tr>
+<tr>
+<td>A</td>
+<td>CE vs KL novelty and reference/direction</td>
+<td>Explicit direction/reference controls plus original Hmin/Hmax baselines</td>
+<td>Separates effects of direction and reference. Code/results cannot replace the related-work discussion or establish novelty by themselves.</td>
+</tr>
+<tr>
+<td>A</td>
+<td>Image dissimilarity does not imply blocked editing</td>
+<td>Clean/protected paired edits; independent instruction-success judge; human annotation import</td>
+<td>Primary endpoint directly asks whether the requested change happened. LPIPS and other similarities remain diagnostics.</td>
+</tr>
+<tr>
+<td>A</td>
+<td>Human-perceived protection</td>
+<td>Blinded edit-assessment packet; real-rating validation; human-only HTML results</td>
+<td>Requires participants and actual ratings. A local vision model is not presented as a human study.</td>
+</tr>
+<tr>
+<td>B</td>
+<td>Budget choice and category generalization</td>
+<td>New8/16 runs on70 human/15 animal/15 object images; category tables; existing-paper4/8/16/32 evidence acknowledged</td>
+<td>Separates category performance and operating points. Existing aggregates are not silently pooled into the new100-image protocol.</td>
+</tr>
+<tr>
+<td>B</td>
+<td>Readable images and clearer metric presentation</td>
+<td>Full saved-resolution PNG links; deterministic galleries; all eight metrics in HTML tables and CSVs</td>
+<td>Makes quality and protection assessable. The512-square run is not represented as higher-resolution evidence.</td>
+</tr>
+<tr>
+<td>C</td>
+<td>Mean/variance contribution</td>
+<td>Mean-only, variance-only and joint controls for both objectives</td>
+<td>Freezes the inactive predicted term in the objective; actual encoder moments can still co-vary. Competing objectives remain unchanged.</td>
+</tr>
+<tr>
+<td>C</td>
+<td>Why zero mean, isotropy and lambda?</td>
+<td>Original CE with lambda1e−8/.01/.1/1/10; shifted/clean target means; equal-trace anisotropic diagonal targets</td>
+<td>Tests mean and covariance shape independently of variance scale. It does not study arbitrary full correlated covariance.</td>
+</tr>
+<tr>
+<td>C</td>
+<td>Distribution changes versus semantic information</td>
+<td>Mean/sample VAE reconstructions; all eight metrics; CLIP and latent-shift diagnostics joined to edit outcomes</td>
+<td>Supports mechanism investigation, not proof of semantic erasure or mutual-information loss.</td>
+</tr>
+<tr>
+<td>C</td>
+<td>Transferability</td>
+<td>Reuse the same protected input on another editor; explicit source/target labels</td>
+<td>Measures transfer rather than separate target-specific optimization. Unknown source metadata is not evidence of transfer.</td>
+</tr>
+<tr>
+<td>C</td>
+<td>JPEG, denoising, purification robustness</td>
+<td>Paired clean/protected JPEG, Gaussian smoothing, resize controls and exact DiffPure DDPM sampler</td>
+<td>Separates protection survival from preprocessing damage. Fixed removal grid, not a fully optimized adaptive attacker.</td>
+</tr>
+<tr>
+<td>C</td>
+<td>Quality-matched comparisons</td>
+<td>Fixed-configuration LPIPS-caliper matching on shared images/settings/seeds; paired instruction-prevention differences and intervals</td>
+<td>Reports overlap explicitly. It is retrospective matching; stronger prospective quality calibration would be additional work.</td>
+</tr>
+<tr>
+<td>C</td>
+<td>Perceptual acceptability</td>
+<td>Randomized A/B clean-protected quality tasks; noticeable-difference and separate acceptability ratings</td>
+<td>Real ratings required; reports retain methods, budgets, masks and configurations.</td>
+</tr>
+<tr>
+<td>D</td>
+<td>Actual malicious edit success</td>
+<td>Same independent instruction-success endpoint and human workflow as A/C</td>
+<td>A requested harmful change that succeeds is not called prevented merely because style, background or usability changes.</td>
+</tr>
+<tr>
+<td>D</td>
+<td>Encoder access realism</td>
+<td>Explicit source model metadata and source-to-target results</td>
+<td>Source encoder gradient access remains an assumption; transfer does not eliminate it.</td>
+</tr>
+<tr>
+<td>D</td>
+<td>Semantic justification and prior work</td>
+<td>Diagnostic evidence and objective controls; coverage section flags manuscript explanation</td>
+<td>A theoretical argument and careful claim wording remain paper work, not an automatically completed code task.</td>
+</tr>
+</tbody>
+</table>
+<p>The framework supports all supplied method outputs for removal, transfer, diagnostics and metrics. Only our objectives receive our target/component ablations. Applying our objectives to other methods would cease to be an unchanged comparison baseline. Masked and maskless comparisons stay separate; import existing masked results where needed.</p>
+<h2>What executes, in order</h2>
+<ol>
+<li><strong>Install and smoke-test.</strong> Follow RUN_GUIDE.html. Run CPU tests, then scripts/smoke_gpu.sh on each4090 setup. Separately smoke FLUX, DiffPure and the judge before long runs. Pretrained GPU memory/runtime remains unverified here.</li>
+<li><strong>Freeze the common cohort and settings.</strong> Use the verified shared100-image manifest on both machines, after the overlap and pairing checks in SHARED_IMAGE_SELECTION.html. Keep seed, prompts, images, preprocessing and software consistent. Pin model revisions for archival runs. New generation uses epsilon8/16; keep original4/32 evidence separate unless imported data/settings genuinely match.</li>
+<li><strong>Generate baseline protections.</strong> Machine1 runs machine1_baseline.sh. Hmin/Hmax use the original100-step optimization; PCA uses the original40-step implementation. Generate optional released EditShield separately; import the three existing defenses with their exact paired clean inputs and truthful settings. The baseline root contains reusable protected PNGs and provenance JSON.</li>
+<li><strong>Produce matched edits.</strong> Edit clean and protected inputs using the same editor, prompt and seed. The default is three editing seeds. Clean references are cached by their actual bytes and settings. Safety-filtered/failed outputs are failures, not successful protection.</li>
+<li><strong>Run the controlled ablations.</strong> machine1_ablations.sh covers directions/references and components; target_distribution.sh covers mean/covariance/lambda choices. This is more work than the baseline pilot; check initial output/timing before the full grid.</li>
+<li><strong>Run transfer and removal on machine2.</strong> Start with existing imported defenses while machine1 creates new protections. Copy completed protection roots. machine2_transfer.sh reuses inputs on FLUX. removal_all_methods.sh and diffpure_all_methods.sh require all eight method names and apply matched removal to clean and protected inputs. They can also be run on FLUX downstream with the explicit edit command in the guide.</li>
+<li><strong>Compute metrics and semantic diagnostics.</strong> Every comparison gets DSS, GMSD, HaarPSI, LPIPS, PSNR, SRSIM, VIFp and VSI. Reconstruction/CLIP diagnostics are separate model-loading processes. Keep the diagnostic encoder choice explicit. These read saved inputs; they do not modify author methods.</li>
+<li><strong>Judge last.</strong> After diffusion jobs exit and release VRAM, run the local vision judge on saved edits. Use human-export with your protocol, collect real responses, then human-import. Keep human-only and VLM-only reports separate.</li>
+<li><strong>Build the final reports.</strong> report --roots must include all relevant protection, edit, metric, diagnostic and one judgment-protocol root. It writes index.html, reviewer_coverage.html, full tables, plots, coverage/error records, quality-matched comparisons, human-quality tables and semantic/edit joins. Missing data remains visibly missing.</li>
+</ol>
+<p>The scripts run stages as separate processes. Resume uses settings/image hashes; incompatible protocols are not pooled. Copy whole result directories with JSON and assets, not only image files. Use fresh output roots when changing code, model revisions or protocols. Reuse unchanged protected images rather than regenerate them for each removal condition.</p>
+<h2>Where to look in the output</h2>
+<table>
+<thead>
+<tr>
+<th>Output</th>
+<th>Purpose</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>index.html</td>
+<td>All eight metrics, quality/protection plots, direct and composite endpoints, full-size example links</td>
+</tr>
+<tr>
+<td>reviewer_coverage.html</td>
+<td>Every experimental reviewer request, its actual evidence counts, tables and limitations</td>
+</tr>
+<tr>
+<td>summary.csv / per_image.csv</td>
+<td>Exact configuration/category aggregates and individual edited-image records</td>
+</tr>
+<tr>
+<td>method_coverage.csv / coverage.csv</td>
+<td>Missing methods, supplied conditions, errors and stage coverage</td>
+</tr>
+<tr>
+<td>quality_matched.csv</td>
+<td>Matched overlap, quality gaps, paired instruction-prevention differences and intervals</td>
+</tr>
+<tr>
+<td>diagnostics.html</td>
+<td>Reconstruction/latent diagnostics and all eight reconstruction metrics</td>
+</tr>
+<tr>
+<td>semantic_edit_link.csv</td>
+<td>Joins semantic proxies to actual instruction-success judgments</td>
+</tr>
+<tr>
+<td>human_quality_summary.csv</td>
+<td>Human acceptability/noticeability, separated by protection configuration</td>
+</tr>
+</tbody>
+</table>
+<h2>Remaining work and claim boundaries</h2>
+<ul>
+<li>Run the pretrained models on your GPUs; CPU tests do not establish full-run VRAM fit or speed.</li>
+<li>Supply existing baseline outputs and correct pairing/source metadata. No data is fabricated for missing methods.</li>
+<li>Collect real human assessments using your agreed protocol.</li>
+<li>Treat semantic metrics as diagnostic evidence, and fixed preprocessing tests as bounded robustness evidence.</li>
+<li>Treat quality matching as a reported-overlap comparison, not universal equal-quality proof.</li>
+<li>Update manuscript novelty, related work, encoder-access assumptions, grammar and discussion. DCT-Shield stays theoretical-only.</li>
+</ul>
+<p>Original epsilon evidence was checked in the supplied paper: Perturbation Budgets lists4/8/16/32, and Table III reports extended4/16/32 results. The new package preserves the requested8/16 generation plan.</p>

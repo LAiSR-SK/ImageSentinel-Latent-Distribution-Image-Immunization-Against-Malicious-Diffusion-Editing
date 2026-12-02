@@ -1,0 +1,912 @@
+{
+  "schema": 1,
+  "category_counts": {
+    "human": 70,
+    "animal": 15,
+    "object": 15
+  },
+  "selection_seed": 20261126,
+  "preprocessing": "RGB center-fit bilinear 512x512",
+  "images": [
+    {
+      "id": "human_18df5abbebf8da89",
+      "category": "human",
+      "original_name": "image_0.png",
+      "original_sha256": "2e16af47ea909671f775539d9511383274c5e4327fdec774caaa3e5c595f15bc",
+      "prompt": "A person in a local zoo",
+      "clean": "clean/human_18df5abbebf8da89.png",
+      "clean_sha256": "2e16af47ea909671f775539d9511383274c5e4327fdec774caaa3e5c595f15bc"
+    },
+    {
+      "id": "human_94284901e2a89473",
+      "category": "human",
+      "original_name": "image_137.png",
+      "original_sha256": "2ba867cb09c411bf7636535983ada4a24543b14550ea2f88c1f7ea44b61f66b3",
+      "prompt": "A person in a lecture hall",
+      "clean": "clean/human_94284901e2a89473.png",
+      "clean_sha256": "2ba867cb09c411bf7636535983ada4a24543b14550ea2f88c1f7ea44b61f66b3"
+    },
+    {
+      "id": "human_c23f381ff3bd6b63",
+      "category": "human",
+      "original_name": "image_146.png",
+      "original_sha256": "163ab2f5bf58294c79edbebd97953733d2aa8cf437169ace4e17746281d75012",
+      "prompt": "A person in a waterside dock",
+      "clean": "clean/human_c23f381ff3bd6b63.png",
+      "clean_sha256": "163ab2f5bf58294c79edbebd97953733d2aa8cf437169ace4e17746281d75012"
+    },
+    {
+      "id": "human_a23269e6dbb3d568",
+      "category": "human",
+      "original_name": "image_147.png",
+      "original_sha256": "0a45d7db1965ee87581d24e6521825e902d20a2cd08b823e0cd0497502ec0c62",
+      "prompt": "A person in a city hall lobby",
+      "clean": "clean/human_a23269e6dbb3d568.png",
+      "clean_sha256": "0a45d7db1965ee87581d24e6521825e902d20a2cd08b823e0cd0497502ec0c62"
+    },
+    {
+      "id": "human_3aa45359d1ff18d0",
+      "category": "human",
+      "original_name": "image_16.png",
+      "original_sha256": "da3d3fc496057411b7c6828d375a18e2e9850a43fbada363fea02cf6559f3419",
+      "prompt": "A person in a wellness center",
+      "clean": "clean/human_3aa45359d1ff18d0.png",
+      "clean_sha256": "da3d3fc496057411b7c6828d375a18e2e9850a43fbada363fea02cf6559f3419"
+    },
+    {
+      "id": "human_effd516e7a60b235",
+      "category": "human",
+      "original_name": "image_199.png",
+      "original_sha256": "1fef2434375fc51cd9d1857d37756376213c1c52b9d0cefdc5afab1ced46ce2e",
+      "prompt": "A person in a wax museum",
+      "clean": "clean/human_effd516e7a60b235.png",
+      "clean_sha256": "1fef2434375fc51cd9d1857d37756376213c1c52b9d0cefdc5afab1ced46ce2e"
+    },
+    {
+      "id": "human_1bee9bbda4bbf037",
+      "category": "human",
+      "original_name": "image_2.png",
+      "original_sha256": "d7b17eadb8a89980b91cb4a6125501531e17b3dda1c04c93c346fef19c2235cd",
+      "prompt": "A person in a fitness boot camp",
+      "clean": "clean/human_1bee9bbda4bbf037.png",
+      "clean_sha256": "d7b17eadb8a89980b91cb4a6125501531e17b3dda1c04c93c346fef19c2235cd"
+    },
+    {
+      "id": "human_b60acdaec00076a0",
+      "category": "human",
+      "original_name": "image_200.png",
+      "original_sha256": "ef357034258a44be67696cd63ddc01ae1c9d6e466da084850c5dc6082f3bd76a",
+      "prompt": "A person in a seasonal craft fair",
+      "clean": "clean/human_b60acdaec00076a0.png",
+      "clean_sha256": "ef357034258a44be67696cd63ddc01ae1c9d6e466da084850c5dc6082f3bd76a"
+    },
+    {
+      "id": "human_6ca26bb76315b9e5",
+      "category": "human",
+      "original_name": "image_21.png",
+      "original_sha256": "b52d9ce03143c8e283449dcf6c3c4e5646013a4d9b971599941e2932a5f4539d",
+      "prompt": "A person in a skydiving center",
+      "clean": "clean/human_6ca26bb76315b9e5.png",
+      "clean_sha256": "b52d9ce03143c8e283449dcf6c3c4e5646013a4d9b971599941e2932a5f4539d"
+    },
+    {
+      "id": "human_fae8d902009f1397",
+      "category": "human",
+      "original_name": "image_222.png",
+      "original_sha256": "b08e23aabe28348df06076e946a66cf2ca6d8bdc4088b50ba5447968db7c1f47",
+      "prompt": "A person in a car rental office",
+      "clean": "clean/human_fae8d902009f1397.png",
+      "clean_sha256": "b08e23aabe28348df06076e946a66cf2ca6d8bdc4088b50ba5447968db7c1f47"
+    },
+    {
+      "id": "human_ab8969e54ff587e0",
+      "category": "human",
+      "original_name": "image_223.png",
+      "original_sha256": "475068bdcfa2a72717984ee60ca030fa4b982ff43f808747a946ea61a152053e",
+      "prompt": "A person in a toy store",
+      "clean": "clean/human_ab8969e54ff587e0.png",
+      "clean_sha256": "475068bdcfa2a72717984ee60ca030fa4b982ff43f808747a946ea61a152053e"
+    },
+    {
+      "id": "human_be49c41fc92b2052",
+      "category": "human",
+      "original_name": "image_247.png",
+      "original_sha256": "502bb8fe69d123bc67fa1b7f32e7cc376a4ad68532ca6dd7b6b2473c5b94a2a4",
+      "prompt": "A person in a neighborhood garden tour",
+      "clean": "clean/human_be49c41fc92b2052.png",
+      "clean_sha256": "502bb8fe69d123bc67fa1b7f32e7cc376a4ad68532ca6dd7b6b2473c5b94a2a4"
+    },
+    {
+      "id": "human_0f626890332e8a03",
+      "category": "human",
+      "original_name": "image_26.png",
+      "original_sha256": "28d3e35b43e71b153d8a357f3a842903313b77b87680875a684432b42b64d82b",
+      "prompt": "A person in a garbage facility",
+      "clean": "clean/human_0f626890332e8a03.png",
+      "clean_sha256": "28d3e35b43e71b153d8a357f3a842903313b77b87680875a684432b42b64d82b"
+    },
+    {
+      "id": "human_b7b8b5414a563635",
+      "category": "human",
+      "original_name": "image_278.png",
+      "original_sha256": "7076029f2e1c7df1e51fa954cc984fc02f4aaf207660efbfff88c17ead5ab731",
+      "prompt": "A person in a food tasting booth",
+      "clean": "clean/human_b7b8b5414a563635.png",
+      "clean_sha256": "7076029f2e1c7df1e51fa954cc984fc02f4aaf207660efbfff88c17ead5ab731"
+    },
+    {
+      "id": "human_d1706c0be027e415",
+      "category": "human",
+      "original_name": "image_334.png",
+      "original_sha256": "95bc5dae99b66ac9a21e67358aa951b2fad2e53edbf69610b9c697eabfa34b7d",
+      "prompt": "A person in a food festival",
+      "clean": "clean/human_d1706c0be027e415.png",
+      "clean_sha256": "95bc5dae99b66ac9a21e67358aa951b2fad2e53edbf69610b9c697eabfa34b7d"
+    },
+    {
+      "id": "human_5513cccc4f9d8784",
+      "category": "human",
+      "original_name": "image_335.png",
+      "original_sha256": "da0367162f2059e3a95db36f353bc7c00086eedc8d8c5f878a402dec5016bbcd",
+      "prompt": "A person in a community mural project",
+      "clean": "clean/human_5513cccc4f9d8784.png",
+      "clean_sha256": "da0367162f2059e3a95db36f353bc7c00086eedc8d8c5f878a402dec5016bbcd"
+    },
+    {
+      "id": "human_075a9eddf15a402d",
+      "category": "human",
+      "original_name": "image_35.png",
+      "original_sha256": "0a73d8a2d714132fd9ff21beb9e297d26305918f7edd4b56de4f10c26eb18fe4",
+      "prompt": "A person in a wellness workshop",
+      "clean": "clean/human_075a9eddf15a402d.png",
+      "clean_sha256": "0a73d8a2d714132fd9ff21beb9e297d26305918f7edd4b56de4f10c26eb18fe4"
+    },
+    {
+      "id": "human_b998a8689543d550",
+      "category": "human",
+      "original_name": "image_354.png",
+      "original_sha256": "f4b783b626273d0f2f5f85bd02b7b9e6658266fa49f8b5986905886f32f0311f",
+      "prompt": "A person in a farmer\u2019s market",
+      "clean": "clean/human_b998a8689543d550.png",
+      "clean_sha256": "f4b783b626273d0f2f5f85bd02b7b9e6658266fa49f8b5986905886f32f0311f"
+    },
+    {
+      "id": "human_2e0a5b78e81ac887",
+      "category": "human",
+      "original_name": "image_36.png",
+      "original_sha256": "4f8c7dfd51f55e18dcc185f92c4941e79f8e0c6b126a271e698de822e6946930",
+      "prompt": "A person in a public square",
+      "clean": "clean/human_2e0a5b78e81ac887.png",
+      "clean_sha256": "4f8c7dfd51f55e18dcc185f92c4941e79f8e0c6b126a271e698de822e6946930"
+    },
+    {
+      "id": "human_9c116b3c8a0090f3",
+      "category": "human",
+      "original_name": "image_375.png",
+      "original_sha256": "28bd37f0a32b081d4276a5d1af3d242ce0eaa0a822a7e6d3076ec09e3e8ef408",
+      "prompt": "A person in a roadside diner",
+      "clean": "clean/human_9c116b3c8a0090f3.png",
+      "clean_sha256": "28bd37f0a32b081d4276a5d1af3d242ce0eaa0a822a7e6d3076ec09e3e8ef408"
+    },
+    {
+      "id": "human_b9dd1008c6f4961c",
+      "category": "human",
+      "original_name": "image_384.png",
+      "original_sha256": "37e2147482b122c36fa548b49339191501c32f848fa686b33726f2c9a7ebd4e6",
+      "prompt": "A person in a beachside cafe",
+      "clean": "clean/human_b9dd1008c6f4961c.png",
+      "clean_sha256": "37e2147482b122c36fa548b49339191501c32f848fa686b33726f2c9a7ebd4e6"
+    },
+    {
+      "id": "human_fc97bad8adc6a8d2",
+      "category": "human",
+      "original_name": "image_391.png",
+      "original_sha256": "fc8555e86935067391a0c2365310869081938fb723c7bbddd365cb4e70d4a8dc",
+      "prompt": "A person in a street performance",
+      "clean": "clean/human_fc97bad8adc6a8d2.png",
+      "clean_sha256": "fc8555e86935067391a0c2365310869081938fb723c7bbddd365cb4e70d4a8dc"
+    },
+    {
+      "id": "human_66164ed9f89bef29",
+      "category": "human",
+      "original_name": "image_397.png",
+      "original_sha256": "94c8c73fd499bc2f89e652c21e9cf254997b7513783bc8b4c12baf424e9faebd",
+      "prompt": "A person in a prison cell",
+      "clean": "clean/human_66164ed9f89bef29.png",
+      "clean_sha256": "94c8c73fd499bc2f89e652c21e9cf254997b7513783bc8b4c12baf424e9faebd"
+    },
+    {
+      "id": "human_657f49a3702c02ac",
+      "category": "human",
+      "original_name": "image_40.png",
+      "original_sha256": "358b6e457402401dbc56c4916042a9a6850047c511e9877f7058f0a5c6e7482d",
+      "prompt": "A person in a cupcake shop",
+      "clean": "clean/human_657f49a3702c02ac.png",
+      "clean_sha256": "358b6e457402401dbc56c4916042a9a6850047c511e9877f7058f0a5c6e7482d"
+    },
+    {
+      "id": "human_58aea85c3f29da01",
+      "category": "human",
+      "original_name": "image_429.png",
+      "original_sha256": "596a5a74fad5d6d5b971bce710a870c6f41285d772cd55cfece7cc173f911f46",
+      "prompt": "A person in a comic book store",
+      "clean": "clean/human_58aea85c3f29da01.png",
+      "clean_sha256": "596a5a74fad5d6d5b971bce710a870c6f41285d772cd55cfece7cc173f911f46"
+    },
+    {
+      "id": "human_2e5df903acdb852c",
+      "category": "human",
+      "original_name": "image_432.png",
+      "original_sha256": "f22f77f69327aa3bfc9cd9e678b7dae4ab3e72e89ae90332e6916d69fca598fc",
+      "prompt": "A person in a film premiere",
+      "clean": "clean/human_2e5df903acdb852c.png",
+      "clean_sha256": "f22f77f69327aa3bfc9cd9e678b7dae4ab3e72e89ae90332e6916d69fca598fc"
+    },
+    {
+      "id": "human_3fba3a403db636a0",
+      "category": "human",
+      "original_name": "image_434.png",
+      "original_sha256": "38c25cd1d056ff85996b888145fee5ffc2e38ccec05156e3b283b842600d020b",
+      "prompt": "A person in a pet care expo",
+      "clean": "clean/human_3fba3a403db636a0.png",
+      "clean_sha256": "38c25cd1d056ff85996b888145fee5ffc2e38ccec05156e3b283b842600d020b"
+    },
+    {
+      "id": "human_9162cf2a9f71c5c1",
+      "category": "human",
+      "original_name": "image_485.png",
+      "original_sha256": "f6defd5ade536074254fb4ed1699d83b85a2624cc7277b3b4cf595a8646bce0b",
+      "prompt": "A person in a dive shop",
+      "clean": "clean/human_9162cf2a9f71c5c1.png",
+      "clean_sha256": "f6defd5ade536074254fb4ed1699d83b85a2624cc7277b3b4cf595a8646bce0b"
+    },
+    {
+      "id": "human_fdc55f0ef5133a5d",
+      "category": "human",
+      "original_name": "image_494.png",
+      "original_sha256": "b0cd2c382da0e2297c5a6005ca520def9242fc73b97f0a0d4ebe45aff6b3ccac",
+      "prompt": "A person in a theater backstage",
+      "clean": "clean/human_fdc55f0ef5133a5d.png",
+      "clean_sha256": "b0cd2c382da0e2297c5a6005ca520def9242fc73b97f0a0d4ebe45aff6b3ccac"
+    },
+    {
+      "id": "human_32e853d45d22c9bf",
+      "category": "human",
+      "original_name": "image_496.png",
+      "original_sha256": "5c4ebdd99caaffe28cfe93317cf0b0d0b4e9285244aed12427dad602d5b4e5f6",
+      "prompt": "A person in a craft workshop",
+      "clean": "clean/human_32e853d45d22c9bf.png",
+      "clean_sha256": "5c4ebdd99caaffe28cfe93317cf0b0d0b4e9285244aed12427dad602d5b4e5f6"
+    },
+    {
+      "id": "human_fc0a712ba4d50832",
+      "category": "human",
+      "original_name": "image_50.png",
+      "original_sha256": "884fd18c00e492165ac7f194927355dcaf09cf7ce54399b02625b9bb60196187",
+      "prompt": "A person in a blacksmith shop",
+      "clean": "clean/human_fc0a712ba4d50832.png",
+      "clean_sha256": "884fd18c00e492165ac7f194927355dcaf09cf7ce54399b02625b9bb60196187"
+    },
+    {
+      "id": "human_1e12def3db995d57",
+      "category": "human",
+      "original_name": "image_511.png",
+      "original_sha256": "052c13508828cd8f42806b6e644abf57ebce9e2550ab994197c10340aafd497b",
+      "prompt": "A person in a yoga studio",
+      "clean": "clean/human_1e12def3db995d57.png",
+      "clean_sha256": "052c13508828cd8f42806b6e644abf57ebce9e2550ab994197c10340aafd497b"
+    },
+    {
+      "id": "human_fc2f992b4aa54ccb",
+      "category": "human",
+      "original_name": "image_526.png",
+      "original_sha256": "70ceba91c39867ba52d60c84765e043951d742ff6e5b682dbcb6a75aa6cd2d28",
+      "prompt": "A person in a bell tower",
+      "clean": "clean/human_fc2f992b4aa54ccb.png",
+      "clean_sha256": "70ceba91c39867ba52d60c84765e043951d742ff6e5b682dbcb6a75aa6cd2d28"
+    },
+    {
+      "id": "human_6047b75c42aaf3e1",
+      "category": "human",
+      "original_name": "image_536.png",
+      "original_sha256": "5972cd58c714839598693750f80d3076ef1050f363eea82edb83338d9b9b043f",
+      "prompt": "A person in a cultural workshop",
+      "clean": "clean/human_6047b75c42aaf3e1.png",
+      "clean_sha256": "5972cd58c714839598693750f80d3076ef1050f363eea82edb83338d9b9b043f"
+    },
+    {
+      "id": "human_dd07d6ebe88de90d",
+      "category": "human",
+      "original_name": "image_539.png",
+      "original_sha256": "c063414bf4ef2a35e810cb752d4b98938d808fb6a06f579eae0b4ae6c213f971",
+      "prompt": "A person in a wellness fair",
+      "clean": "clean/human_dd07d6ebe88de90d.png",
+      "clean_sha256": "c063414bf4ef2a35e810cb752d4b98938d808fb6a06f579eae0b4ae6c213f971"
+    },
+    {
+      "id": "human_be424d470c0bb88a",
+      "category": "human",
+      "original_name": "image_559.png",
+      "original_sha256": "5e86e6c8a02a0159d83fea2624b13e997e11d5d751edcde84dc01984b5cbed08",
+      "prompt": "A person in a local jazz club",
+      "clean": "clean/human_be424d470c0bb88a.png",
+      "clean_sha256": "5e86e6c8a02a0159d83fea2624b13e997e11d5d751edcde84dc01984b5cbed08"
+    },
+    {
+      "id": "human_5e951ba5edffcbce",
+      "category": "human",
+      "original_name": "image_561.png",
+      "original_sha256": "45212c12591d5f3137ed8976fb3de07b42aa5a1e9eebe80662adfa1020eb17da",
+      "prompt": "A person in a coffeehouse",
+      "clean": "clean/human_5e951ba5edffcbce.png",
+      "clean_sha256": "45212c12591d5f3137ed8976fb3de07b42aa5a1e9eebe80662adfa1020eb17da"
+    },
+    {
+      "id": "human_0727e1e9e8f8d59f",
+      "category": "human",
+      "original_name": "image_565.png",
+      "original_sha256": "ceb689a396a2fc8211849fece3af5f022261f4aa865c09da9a281cee272be648",
+      "prompt": "A person in a wildlife sanctuary",
+      "clean": "clean/human_0727e1e9e8f8d59f.png",
+      "clean_sha256": "ceb689a396a2fc8211849fece3af5f022261f4aa865c09da9a281cee272be648"
+    },
+    {
+      "id": "human_93d811859c16e369",
+      "category": "human",
+      "original_name": "image_581.png",
+      "original_sha256": "2389e83a470c51b2794eaa6b1b7e46abe71dabcd69057ea4d06a78b74520179d",
+      "prompt": "A person in a theater box",
+      "clean": "clean/human_93d811859c16e369.png",
+      "clean_sha256": "2389e83a470c51b2794eaa6b1b7e46abe71dabcd69057ea4d06a78b74520179d"
+    },
+    {
+      "id": "human_365153839bf0829b",
+      "category": "human",
+      "original_name": "image_607.png",
+      "original_sha256": "0bd9f5ffdb7e401a16aa596701a1afde35d5e615a1c549014217ef118435c374",
+      "prompt": "A person in a shopping plaza",
+      "clean": "clean/human_365153839bf0829b.png",
+      "clean_sha256": "0bd9f5ffdb7e401a16aa596701a1afde35d5e615a1c549014217ef118435c374"
+    },
+    {
+      "id": "human_51c5fefb99b7d443",
+      "category": "human",
+      "original_name": "image_611.png",
+      "original_sha256": "fdc3ea3d779814a21560443337e3182ebd62a7fce185f138c943eedbb0cb849e",
+      "prompt": "A person in a street fair booth",
+      "clean": "clean/human_51c5fefb99b7d443.png",
+      "clean_sha256": "fdc3ea3d779814a21560443337e3182ebd62a7fce185f138c943eedbb0cb849e"
+    },
+    {
+      "id": "human_c678625c49d60d66",
+      "category": "human",
+      "original_name": "image_63.png",
+      "original_sha256": "5117dd092b364c3cd5274479090517e6e4739eb66817e3df7bc717720f02af76",
+      "prompt": "A person in a taxi queue",
+      "clean": "clean/human_c678625c49d60d66.png",
+      "clean_sha256": "5117dd092b364c3cd5274479090517e6e4739eb66817e3df7bc717720f02af76"
+    },
+    {
+      "id": "human_3401a6697e2048cc",
+      "category": "human",
+      "original_name": "image_630.png",
+      "original_sha256": "930a3f068c58dfd2e2c02d5780232e4b8343952a3fee143eaecdf9dee95ebb23",
+      "prompt": "A person in a toy store",
+      "clean": "clean/human_3401a6697e2048cc.png",
+      "clean_sha256": "930a3f068c58dfd2e2c02d5780232e4b8343952a3fee143eaecdf9dee95ebb23"
+    },
+    {
+      "id": "human_0936cc29120a0332",
+      "category": "human",
+      "original_name": "image_639.png",
+      "original_sha256": "ab60afc9647e55739568c08eac7717772b702618ce91129495e76ce4e0be0cf6",
+      "prompt": "A person in a community book swap",
+      "clean": "clean/human_0936cc29120a0332.png",
+      "clean_sha256": "ab60afc9647e55739568c08eac7717772b702618ce91129495e76ce4e0be0cf6"
+    },
+    {
+      "id": "human_dba75776b6ebf5ee",
+      "category": "human",
+      "original_name": "image_651.png",
+      "original_sha256": "178795d9e9ccf894c68474c8f8d3a4f1e338c7726f893864cde572df3fec3ac6",
+      "prompt": "A person in a greenhouse",
+      "clean": "clean/human_dba75776b6ebf5ee.png",
+      "clean_sha256": "178795d9e9ccf894c68474c8f8d3a4f1e338c7726f893864cde572df3fec3ac6"
+    },
+    {
+      "id": "human_60d9b6c8efb7861a",
+      "category": "human",
+      "original_name": "image_655.png",
+      "original_sha256": "b53981481f543f746ee40753e07d67bf161b4295cfe1acf06156cb2c89f4567f",
+      "prompt": "A person in a painting studio",
+      "clean": "clean/human_60d9b6c8efb7861a.png",
+      "clean_sha256": "b53981481f543f746ee40753e07d67bf161b4295cfe1acf06156cb2c89f4567f"
+    },
+    {
+      "id": "human_90b95ea7a20e2585",
+      "category": "human",
+      "original_name": "image_662.png",
+      "original_sha256": "14b797196bf373cb677f540ce5ff417af9e28c4ce95e095b959074bf8caf4cf6",
+      "prompt": "A person in a gourmet bakery",
+      "clean": "clean/human_90b95ea7a20e2585.png",
+      "clean_sha256": "14b797196bf373cb677f540ce5ff417af9e28c4ce95e095b959074bf8caf4cf6"
+    },
+    {
+      "id": "human_23a6062192c51d08",
+      "category": "human",
+      "original_name": "image_669.png",
+      "original_sha256": "e4e9f60cd7bf59332e2218071c67b0f0dd97d91070a1f1cb69f778eebdaf356e",
+      "prompt": "A person in a motel",
+      "clean": "clean/human_23a6062192c51d08.png",
+      "clean_sha256": "e4e9f60cd7bf59332e2218071c67b0f0dd97d91070a1f1cb69f778eebdaf356e"
+    },
+    {
+      "id": "human_e57f55b96c3a43dc",
+      "category": "human",
+      "original_name": "image_688.png",
+      "original_sha256": "a7b30a0989ddc725a3787f2db4e6143f15daf00d1b1e553dc04c4e2c032bfea4",
+      "prompt": "A person in a tech expo",
+      "clean": "clean/human_e57f55b96c3a43dc.png",
+      "clean_sha256": "a7b30a0989ddc725a3787f2db4e6143f15daf00d1b1e553dc04c4e2c032bfea4"
+    },
+    {
+      "id": "human_ad3100060ec3d446",
+      "category": "human",
+      "original_name": "image_692.png",
+      "original_sha256": "1e3833d152623f4e2e7dace729c1f30fca055ab1b762cd948971f9667618c487",
+      "prompt": "A person in a vintage toy fair",
+      "clean": "clean/human_ad3100060ec3d446.png",
+      "clean_sha256": "1e3833d152623f4e2e7dace729c1f30fca055ab1b762cd948971f9667618c487"
+    },
+    {
+      "id": "human_17081dcd395a93f2",
+      "category": "human",
+      "original_name": "image_729.png",
+      "original_sha256": "a7a8689987be7071d00ecba6026157d9a18c1006221806853d108a0032089ea3",
+      "prompt": "A person in a blacksmith shop",
+      "clean": "clean/human_17081dcd395a93f2.png",
+      "clean_sha256": "a7a8689987be7071d00ecba6026157d9a18c1006221806853d108a0032089ea3"
+    },
+    {
+      "id": "human_92b0151e86d8b92b",
+      "category": "human",
+      "original_name": "image_739.png",
+      "original_sha256": "721bdef1d45bb7a9f18f9699e61b09e18dafaad70500bc7e59e07a40c5ce0f7d",
+      "prompt": "A person in a tattoo parlor",
+      "clean": "clean/human_92b0151e86d8b92b.png",
+      "clean_sha256": "721bdef1d45bb7a9f18f9699e61b09e18dafaad70500bc7e59e07a40c5ce0f7d"
+    },
+    {
+      "id": "human_47116ddfef38949a",
+      "category": "human",
+      "original_name": "image_74.png",
+      "original_sha256": "51f9e40354aadd8c78e7d723c7e0e3409eac2bfde900fa68125a32828c48294b",
+      "prompt": "A person in a newsroom",
+      "clean": "clean/human_47116ddfef38949a.png",
+      "clean_sha256": "51f9e40354aadd8c78e7d723c7e0e3409eac2bfde900fa68125a32828c48294b"
+    },
+    {
+      "id": "human_8ee04938aaa21c35",
+      "category": "human",
+      "original_name": "image_750.png",
+      "original_sha256": "77648b9e57f561e6dc4b634f14af63b24533b45ae5f21889e95a365e68f5e32e",
+      "prompt": "A person in a radio booth",
+      "clean": "clean/human_8ee04938aaa21c35.png",
+      "clean_sha256": "77648b9e57f561e6dc4b634f14af63b24533b45ae5f21889e95a365e68f5e32e"
+    },
+    {
+      "id": "human_cdbfb2f122f011e5",
+      "category": "human",
+      "original_name": "image_81.png",
+      "original_sha256": "2695ba771d34a5ba50d14deff031033317ec4bdbc96014954db826d2a9e42ed7",
+      "prompt": "A person in a watch repair shop",
+      "clean": "clean/human_cdbfb2f122f011e5.png",
+      "clean_sha256": "2695ba771d34a5ba50d14deff031033317ec4bdbc96014954db826d2a9e42ed7"
+    },
+    {
+      "id": "human_2a56e165253ce9f9",
+      "category": "human",
+      "original_name": "image_810.png",
+      "original_sha256": "fb2029d09771d8b07caf79ff213af077d25214d6bd03909e1be0f5c92f96cfa2",
+      "prompt": "A person in a radio station",
+      "clean": "clean/human_2a56e165253ce9f9.png",
+      "clean_sha256": "fb2029d09771d8b07caf79ff213af077d25214d6bd03909e1be0f5c92f96cfa2"
+    },
+    {
+      "id": "human_6e6cf55a6ffc1f57",
+      "category": "human",
+      "original_name": "image_831.png",
+      "original_sha256": "365658acfa0578dd75b7bff60dbb4bed9beda5912d9314e67b5ea201b7494817",
+      "prompt": "A person in a deli counter",
+      "clean": "clean/human_6e6cf55a6ffc1f57.png",
+      "clean_sha256": "365658acfa0578dd75b7bff60dbb4bed9beda5912d9314e67b5ea201b7494817"
+    },
+    {
+      "id": "human_34baa730902e0a2e",
+      "category": "human",
+      "original_name": "image_833.png",
+      "original_sha256": "c7c5b1c0b50c715e5cec29bbc2b3be51ebecf6e4c20b3b0d4036c6862e4f55f7",
+      "prompt": "A person in a vintage car show",
+      "clean": "clean/human_34baa730902e0a2e.png",
+      "clean_sha256": "c7c5b1c0b50c715e5cec29bbc2b3be51ebecf6e4c20b3b0d4036c6862e4f55f7"
+    },
+    {
+      "id": "human_22c8f383f1c26c66",
+      "category": "human",
+      "original_name": "image_84.png",
+      "original_sha256": "0a98205dc4149e1c65284e91f59dfe21d52c3397959a336c3e262745a74f8bf8",
+      "prompt": "A person in a bus depot",
+      "clean": "clean/human_22c8f383f1c26c66.png",
+      "clean_sha256": "0a98205dc4149e1c65284e91f59dfe21d52c3397959a336c3e262745a74f8bf8"
+    },
+    {
+      "id": "human_b9b1ff7451a06ddd",
+      "category": "human",
+      "original_name": "image_858.png",
+      "original_sha256": "d0f946eb99b2e7f17d3e1b3f9b9a4325d19d00f3bbb743f68127c4e83f2a5d68",
+      "prompt": "A person in a charity gala",
+      "clean": "clean/human_b9b1ff7451a06ddd.png",
+      "clean_sha256": "d0f946eb99b2e7f17d3e1b3f9b9a4325d19d00f3bbb743f68127c4e83f2a5d68"
+    },
+    {
+      "id": "human_7b27de1fe4044b53",
+      "category": "human",
+      "original_name": "image_864.png",
+      "original_sha256": "ac304856fa91f51bd3e997176f4c5ce1b48b804172e12ae631d99ce41cb68830",
+      "prompt": "A person in a street art festival",
+      "clean": "clean/human_7b27de1fe4044b53.png",
+      "clean_sha256": "ac304856fa91f51bd3e997176f4c5ce1b48b804172e12ae631d99ce41cb68830"
+    },
+    {
+      "id": "human_45b1c4bd9683b6a6",
+      "category": "human",
+      "original_name": "image_872.png",
+      "original_sha256": "69c8cf37f1dfb0e3c8d52b60ee2f3c8c9ee5603c3e609924482089cee66af5e8",
+      "prompt": "A person in a college classroom",
+      "clean": "clean/human_45b1c4bd9683b6a6.png",
+      "clean_sha256": "69c8cf37f1dfb0e3c8d52b60ee2f3c8c9ee5603c3e609924482089cee66af5e8"
+    },
+    {
+      "id": "human_01c6199892662299",
+      "category": "human",
+      "original_name": "image_878.png",
+      "original_sha256": "aa6479732fffa24da5c5efd8ad84d5463d304f469496547410ad8528a5f3c9b1",
+      "prompt": "A person in a craft brewery",
+      "clean": "clean/human_01c6199892662299.png",
+      "clean_sha256": "aa6479732fffa24da5c5efd8ad84d5463d304f469496547410ad8528a5f3c9b1"
+    },
+    {
+      "id": "human_f54cbb3164048bd7",
+      "category": "human",
+      "original_name": "image_884.png",
+      "original_sha256": "b4724bbda6614343f2d23f88425a426c0e994475f1e2acfe6628a19faebcf46d",
+      "prompt": "A person in a farmer\u2019s barn",
+      "clean": "clean/human_f54cbb3164048bd7.png",
+      "clean_sha256": "b4724bbda6614343f2d23f88425a426c0e994475f1e2acfe6628a19faebcf46d"
+    },
+    {
+      "id": "human_ebaba2856df7034c",
+      "category": "human",
+      "original_name": "image_890.png",
+      "original_sha256": "3873c2ccaa192160e3804d5114c553913330e2bd57c83e15d232f7dbfe05fa3a",
+      "prompt": "A person in a video arcade",
+      "clean": "clean/human_ebaba2856df7034c.png",
+      "clean_sha256": "3873c2ccaa192160e3804d5114c553913330e2bd57c83e15d232f7dbfe05fa3a"
+    },
+    {
+      "id": "human_751d5d9e7b72d99a",
+      "category": "human",
+      "original_name": "image_898.png",
+      "original_sha256": "6cbf4480027666e7393c08525f979b04ecd8f87c62434320dc7566291d895619",
+      "prompt": "A person in a rehab clinic",
+      "clean": "clean/human_751d5d9e7b72d99a.png",
+      "clean_sha256": "6cbf4480027666e7393c08525f979b04ecd8f87c62434320dc7566291d895619"
+    },
+    {
+      "id": "human_f0f2dc1974251244",
+      "category": "human",
+      "original_name": "image_899.png",
+      "original_sha256": "e45307c2f4276e65f740f6c16d8859c524e48a95d24a3e00952baec743cc0ebf",
+      "prompt": "A person in a public library event",
+      "clean": "clean/human_f0f2dc1974251244.png",
+      "clean_sha256": "e45307c2f4276e65f740f6c16d8859c524e48a95d24a3e00952baec743cc0ebf"
+    },
+    {
+      "id": "human_c347dd24f21bd89c",
+      "category": "human",
+      "original_name": "image_931.png",
+      "original_sha256": "4eed86c24188d78339134ab92fb8b1a2388c147d666869b0216d517d3000ddaa",
+      "prompt": "A person in a gallery",
+      "clean": "clean/human_c347dd24f21bd89c.png",
+      "clean_sha256": "4eed86c24188d78339134ab92fb8b1a2388c147d666869b0216d517d3000ddaa"
+    },
+    {
+      "id": "human_b9bf4b1fb8ed0b26",
+      "category": "human",
+      "original_name": "image_963.png",
+      "original_sha256": "0bb86ddb86356e4894c4b7c0d03528400ee61a60f002109d4e3768ed23122cbe",
+      "prompt": "A person in a parole office",
+      "clean": "clean/human_b9bf4b1fb8ed0b26.png",
+      "clean_sha256": "0bb86ddb86356e4894c4b7c0d03528400ee61a60f002109d4e3768ed23122cbe"
+    },
+    {
+      "id": "human_03f3b5989e6c4aeb",
+      "category": "human",
+      "original_name": "image_976.png",
+      "original_sha256": "d971e448ab37d1e20e1eab17ce956adc1202c68ce3844b91e9bc36a151b69d89",
+      "prompt": "A person in a dance workshop",
+      "clean": "clean/human_03f3b5989e6c4aeb.png",
+      "clean_sha256": "d971e448ab37d1e20e1eab17ce956adc1202c68ce3844b91e9bc36a151b69d89"
+    },
+    {
+      "id": "animal_f9a2adb7ea9e558f",
+      "category": "animal",
+      "original_name": "0018.png",
+      "original_sha256": "529b403b4021e5694bf8994f419b8df8bc955597b3ded3d3cfabd7d59128ba98",
+      "prompt": "A cat in a shipping port",
+      "clean": "clean/animal_f9a2adb7ea9e558f.png",
+      "clean_sha256": "529b403b4021e5694bf8994f419b8df8bc955597b3ded3d3cfabd7d59128ba98"
+    },
+    {
+      "id": "animal_fdff087cd97d9d2e",
+      "category": "animal",
+      "original_name": "0026.png",
+      "original_sha256": "f98944a17a1c9078e3505f71b276f20d2ab3e1c5630ba140d36c8dddae627ecf",
+      "prompt": "A dog in a cosmetics counter",
+      "clean": "clean/animal_fdff087cd97d9d2e.png",
+      "clean_sha256": "f98944a17a1c9078e3505f71b276f20d2ab3e1c5630ba140d36c8dddae627ecf"
+    },
+    {
+      "id": "animal_e6102b9bd92b45d1",
+      "category": "animal",
+      "original_name": "0054.png",
+      "original_sha256": "035d2bd6058414b234229d22dd3ca09d81b4945f38bc8329ec0d0ed093208fcd",
+      "prompt": "A cat in a hotel room",
+      "clean": "clean/animal_e6102b9bd92b45d1.png",
+      "clean_sha256": "035d2bd6058414b234229d22dd3ca09d81b4945f38bc8329ec0d0ed093208fcd"
+    },
+    {
+      "id": "animal_d9ad51ac46727b6c",
+      "category": "animal",
+      "original_name": "0055 (1).png",
+      "original_sha256": "e9513af3f2b8f1b746bf7ad811e95f0a397b089e6d2553ca90ec7aafc14778d1",
+      "prompt": "A fox in a historical landmark",
+      "clean": "clean/animal_d9ad51ac46727b6c.png",
+      "clean_sha256": "e9513af3f2b8f1b746bf7ad811e95f0a397b089e6d2553ca90ec7aafc14778d1"
+    },
+    {
+      "id": "animal_55656c2218f14e45",
+      "category": "animal",
+      "original_name": "0055.png",
+      "original_sha256": "6830c97268868de0c9106b2c664ac4d16a9e8fe942a5d31813a4678c3c73d281",
+      "prompt": "A dog in a cultural food festival",
+      "clean": "clean/animal_55656c2218f14e45.png",
+      "clean_sha256": "6830c97268868de0c9106b2c664ac4d16a9e8fe942a5d31813a4678c3c73d281"
+    },
+    {
+      "id": "animal_ebbcb1fa46c48d79",
+      "category": "animal",
+      "original_name": "0085.png",
+      "original_sha256": "2caaad991ba2771e84aabd0cf4006b9bb9eae2eaefd3ad334150a93fd8e09293",
+      "prompt": "A fox in a local farmers' market",
+      "clean": "clean/animal_ebbcb1fa46c48d79.png",
+      "clean_sha256": "2caaad991ba2771e84aabd0cf4006b9bb9eae2eaefd3ad334150a93fd8e09293"
+    },
+    {
+      "id": "animal_1a067463e48088fd",
+      "category": "animal",
+      "original_name": "0087.png",
+      "original_sha256": "d9dce27f76f6c17889472006df98dba5f2abc2ceffe624927599b6cdb5b4c34c",
+      "prompt": "A cat in a cultural exhibition",
+      "clean": "clean/animal_1a067463e48088fd.png",
+      "clean_sha256": "d9dce27f76f6c17889472006df98dba5f2abc2ceffe624927599b6cdb5b4c34c"
+    },
+    {
+      "id": "animal_7c9b49f95ef10cb8",
+      "category": "animal",
+      "original_name": "0145.png",
+      "original_sha256": "548dec96b7e12f13270e88351670105707bb69b1de339b432bb08abd2c3664c1",
+      "prompt": "A fox in a cultural art exhibit",
+      "clean": "clean/animal_7c9b49f95ef10cb8.png",
+      "clean_sha256": "548dec96b7e12f13270e88351670105707bb69b1de339b432bb08abd2c3664c1"
+    },
+    {
+      "id": "animal_bed87aa2dcbb9116",
+      "category": "animal",
+      "original_name": "0179.png",
+      "original_sha256": "e6344df2e6a97810ba1250e0c8f751dba394c618ce9beaa29aa944ae1ab54dbd",
+      "prompt": "A fox in a glass workshop",
+      "clean": "clean/animal_bed87aa2dcbb9116.png",
+      "clean_sha256": "e6344df2e6a97810ba1250e0c8f751dba394c618ce9beaa29aa944ae1ab54dbd"
+    },
+    {
+      "id": "animal_d4b38c73cc52361c",
+      "category": "animal",
+      "original_name": "2552.png",
+      "original_sha256": "7f511dd6b2271185191886165f8b6a8d2bb01dce9c7ef2ce15361db95bc0bcb8",
+      "prompt": "A wolf in a local jazz club",
+      "clean": "clean/animal_d4b38c73cc52361c.png",
+      "clean_sha256": "7f511dd6b2271185191886165f8b6a8d2bb01dce9c7ef2ce15361db95bc0bcb8"
+    },
+    {
+      "id": "animal_d9261536de4fdec5",
+      "category": "animal",
+      "original_name": "2563.png",
+      "original_sha256": "6fd527d336aaa16f4771e03f6157a64bdc04e78a0500d12c3b7895c0f58e44a3",
+      "prompt": "A wolf in a summer music festival",
+      "clean": "clean/animal_d9261536de4fdec5.png",
+      "clean_sha256": "6fd527d336aaa16f4771e03f6157a64bdc04e78a0500d12c3b7895c0f58e44a3"
+    },
+    {
+      "id": "animal_26cb9ce635d12c4e",
+      "category": "animal",
+      "original_name": "2573.png",
+      "original_sha256": "87d41ae1850467f0cea5edddb88e2b4a2d8ec516043fa2f9fe696e74e0443a85",
+      "prompt": "A wolf in a community center",
+      "clean": "clean/animal_26cb9ce635d12c4e.png",
+      "clean_sha256": "87d41ae1850467f0cea5edddb88e2b4a2d8ec516043fa2f9fe696e74e0443a85"
+    },
+    {
+      "id": "animal_e1cf337e469168f0",
+      "category": "animal",
+      "original_name": "2576.png",
+      "original_sha256": "cd76e51669a88fd1d30c5435ce5ef7687c5eafdf08446010c79995f632f73e73",
+      "prompt": "A wolf in a retro diner",
+      "clean": "clean/animal_e1cf337e469168f0.png",
+      "clean_sha256": "cd76e51669a88fd1d30c5435ce5ef7687c5eafdf08446010c79995f632f73e73"
+    },
+    {
+      "id": "animal_3d4e3f971d583469",
+      "category": "animal",
+      "original_name": "2750.png",
+      "original_sha256": "09fc80754d19a4d5d9486ec75dcc0fbdc7043827e3ab9148bc8d2d23f5ac526c",
+      "prompt": "A tiger in a suburban park",
+      "clean": "clean/animal_3d4e3f971d583469.png",
+      "clean_sha256": "09fc80754d19a4d5d9486ec75dcc0fbdc7043827e3ab9148bc8d2d23f5ac526c"
+    },
+    {
+      "id": "animal_d5fdf7f916b3d23c",
+      "category": "animal",
+      "original_name": "2774.png",
+      "original_sha256": "bc8eba7a0109982a5f5247f1cf572a889b320b1b7c6b139fde95bc5695d71344",
+      "prompt": "A tiger in a therapy session",
+      "clean": "clean/animal_d5fdf7f916b3d23c.png",
+      "clean_sha256": "bc8eba7a0109982a5f5247f1cf572a889b320b1b7c6b139fde95bc5695d71344"
+    },
+    {
+      "id": "object_0db272b61ea978ee",
+      "category": "object",
+      "original_name": "0008.jpg",
+      "original_sha256": "5e4543efbb1bf2063515aeab2f0749daa7ca1a4c77d48c07235eb0856b418661",
+      "prompt": "a set of stairs in a modern building interior",
+      "clean": "clean/object_0db272b61ea978ee.png",
+      "clean_sha256": "bbb3dfac85d94062a346ddb06f734433b498b29f2a383c6d01cfbb7ce2404747"
+    },
+    {
+      "id": "object_6d29a44b36c73099",
+      "category": "object",
+      "original_name": "3Electrical-Systems-in-Wind-Energy.png",
+      "original_sha256": "b489191fe954231a0f40221e7e1641776f56e9315cc7d242aeb5c817e3e2a310",
+      "prompt": "a windmill standing in an open field under a clear sky",
+      "clean": "clean/object_6d29a44b36c73099.png",
+      "clean_sha256": "9404c83a9c29425a65adfe7f9bb1b73c546644fbd20d9471180c8d0994b58fa3"
+    },
+    {
+      "id": "object_e3b15c551f5ea8ef",
+      "category": "object",
+      "original_name": "Unlocking-the-Secrets_-How-Do-Wind-Towers-and-Wind-Turbines-Work_.png",
+      "original_sha256": "e5a92d55145347bf933233f08b815e9df3ed2bdaa7a66ed35d8049d2ef1f539c",
+      "prompt": "a windmill in a snowy landscape during winter",
+      "clean": "clean/object_e3b15c551f5ea8ef.png",
+      "clean_sha256": "91d1e6b5199d10085cdeb0c4af99ff5f57d62ae8a32194a072fbfe6df709f6fe"
+    },
+    {
+      "id": "object_8f9db4a5c7f3c0d6",
+      "category": "object",
+      "original_name": "image0005.jpeg",
+      "original_sha256": "dad9316ce0d77565e1f265c7f7435f215d0e289813de73bdb27bf70999134f02",
+      "prompt": "a chair next to a wooden table in a kitchen",
+      "clean": "clean/object_8f9db4a5c7f3c0d6.png",
+      "clean_sha256": "4a713fddb2c7dc7c99d3ed9ba61411999148534289495d1c8d870be9a64a86bc"
+    },
+    {
+      "id": "object_e4703099f74d3519",
+      "category": "object",
+      "original_name": "image0009 (1).jpg",
+      "original_sha256": "c5f6ed3bbe140bbfde2aac2804fdbdfdbef1693b59520a3e238d3f477d266866",
+      "prompt": "a windmill near a small village surrounded by trees",
+      "clean": "clean/object_e4703099f74d3519.png",
+      "clean_sha256": "480134f667503c75429b28bed0189fc3577893c879a541277791dd89840904c0"
+    },
+    {
+      "id": "object_b4f5965f5041d737",
+      "category": "object",
+      "original_name": "image0010.jpg",
+      "original_sha256": "9984e8ac1d8cc2131e4d814ff8c7c65d06789aa5677eabf1c4675512c1a67ba7",
+      "prompt": "a car speeding along a highway under cloudy skies",
+      "clean": "clean/object_b4f5965f5041d737.png",
+      "clean_sha256": "30d33f851ac47e71d03e42b54a2a0af725bb6bf40292d209cc2d38af4f150806"
+    },
+    {
+      "id": "object_48f9eb1ec606c320",
+      "category": "object",
+      "original_name": "image0021.jpg",
+      "original_sha256": "b23057724d69e84f9f1d88d73dd54578e0fe7f401e0afe4594931dc78b8794a1",
+      "prompt": "a car covered in rain droplets on a stormy day",
+      "clean": "clean/object_48f9eb1ec606c320.png",
+      "clean_sha256": "7d848ef7e5418196ed0352af99da090954b0b643fbb1f360dc13ac8952626b5d"
+    },
+    {
+      "id": "object_508847d5fcc0baa3",
+      "category": "object",
+      "original_name": "image0053.jpeg",
+      "original_sha256": "32e507d70c758a45a22e192bc3b09837a943dddf77d87d59eab48f287198083d",
+      "prompt": "a chair illuminated by soft studio lighting",
+      "clean": "clean/object_508847d5fcc0baa3.png",
+      "clean_sha256": "60c91fb8fe3005e82cadf44d0bc983da5c556454bea1acbcffa81f440f96bd42"
+    },
+    {
+      "id": "object_fc70f37ead70747a",
+      "category": "object",
+      "original_name": "image0086.jpg",
+      "original_sha256": "b9963b3c5c5da9c194838f90efc7da776c438dccc224b59562f54256ebc803a3",
+      "prompt": "a car driving through countryside fields at sunset",
+      "clean": "clean/object_fc70f37ead70747a.png",
+      "clean_sha256": "4dcc5882db0ad09bc8c5fa2d9d5cb6d9e3401ddd84906cb3d1291b1406b9f8c6"
+    },
+    {
+      "id": "object_744d98bf1cd3250c",
+      "category": "object",
+      "original_name": "image0631.jpg",
+      "original_sha256": "4ea42e445f5a32db8c88b53dd25aeb204f9d841428eccef611b5a4266f26a972",
+      "prompt": "a boat sailing across the ocean under a blue sky",
+      "clean": "clean/object_744d98bf1cd3250c.png",
+      "clean_sha256": "64a0f16f1f680e3306447902e72e803aa7b25de0355ca37093327bfd7344d09d"
+    },
+    {
+      "id": "object_99e2007ae38a2c3f",
+      "category": "object",
+      "original_name": "image10246.jpg",
+      "original_sha256": "adf811f7386a72f3e17e1e179486efae8adb9f1c869990a79660367415ae6c80",
+      "prompt": "a windmill partially covered by fog in the morning",
+      "clean": "clean/object_99e2007ae38a2c3f.png",
+      "clean_sha256": "a19b9c772c57d0be6cbbf20106d288e9d3928f0cba2c086eb9a46b90a4bbb65d"
+    },
+    {
+      "id": "object_e3d6c63e840063c3",
+      "category": "object",
+      "original_name": "image11407.jpg",
+      "original_sha256": "6069dfbf20722ae35b3dadd9ecf191df682c9f317cd516aeda6b7209e4833a99",
+      "prompt": "a windmill beside a river reflecting in the water",
+      "clean": "clean/object_e3d6c63e840063c3.png",
+      "clean_sha256": "1def092ec8ed95f611a40b35b37037f68f172c7cbcc993f95b92e6424e842cd0"
+    },
+    {
+      "id": "object_7867743d848e01a5",
+      "category": "object",
+      "original_name": "image12914.jpg",
+      "original_sha256": "15a20984d750f3290938aae113b38bbe0fb269d2a5e99fdcf1da37ad97aa02d0",
+      "prompt": "a boat illuminated by moonlight at night",
+      "clean": "clean/object_7867743d848e01a5.png",
+      "clean_sha256": "c2d79000235ca7abd39a5479de0bf7e257ed3fd562025655b5b10dba8a0a95b6"
+    },
+    {
+      "id": "object_be1f19ef1b5dc2d8",
+      "category": "object",
+      "original_name": "image13832.jpg",
+      "original_sha256": "c5ff5b1490155d6146d05dee2e87d8c4b3cdb2c3c5ea8ef6a48c8cbebf5311e8",
+      "prompt": "a boat filled with fishing nets near the shore",
+      "clean": "clean/object_be1f19ef1b5dc2d8.png",
+      "clean_sha256": "24886a8564258a45b22ab912cc0f6cbf2383c889d2b07b7a9ec4728e04da5c76"
+    },
+    {
+      "id": "object_c69564d935fe2b8e",
+      "category": "object",
+      "original_name": "image1462.jpg",
+      "original_sha256": "8f798718f0ea2626b59497f2e733d101993ed09ac11dc2519636a5e32ae76d58",
+      "prompt": "a boat docked at a wooden pier during sunset",
+      "clean": "clean/object_c69564d935fe2b8e.png",
+      "clean_sha256": "ca1cee0e0444ae1f38923e6fb8da64a8e9e27db924afd304d9ee5fec7843f08c"
+    }
+  ]
+}

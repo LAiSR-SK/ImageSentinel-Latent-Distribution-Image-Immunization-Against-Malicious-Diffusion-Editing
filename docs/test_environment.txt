@@ -1,0 +1,13 @@
+{
+  "python": "3.12.14",
+  "torch": "2.6.0+cpu",
+  "torchvision": "0.21.0+cpu",
+  "diffusers": "0.35.1",
+  "transformers": "4.57.1",
+  "piq": "0.8.0",
+  "numpy": "2.2.6",
+  "Pillow": "13.0.0",
+  "cuda": null
+}
+CUDA available: False
+CPU tests only; pretrained diffusion and local judge require CUDA.

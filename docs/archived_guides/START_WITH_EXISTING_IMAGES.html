@@ -1,0 +1,50 @@
+<!doctype html><meta charset="utf-8"><style>body{font:16px system-ui;max-width:1000px;margin:30px auto}pre{overflow:auto;background:#eef;padding:15px}</style><h1>Start with your existing folders — v3.7</h1>
+<p><strong>Existing:</strong> Hmin, Hmax, Diff-Protect, DiffusionGuard and DiffVax. <strong>Generate from scratch:</strong> PCA−, PCA+ and EditShield. Do not run the old all-four-method baseline scripts if your Hmin/Hmax images already exist.</p>
+<h2>1. Tell the code where your folders are</h2>
+<p>Edit <code>configs/existing_folders.json</code>. Replace the <code>/REPLACE/...</code> paths with your real folders. It lists budgeted methods at epsilon8/16 and one DiffVax entry with epsilon null.</p>
+<p>For each entry, set the actual <code>source_model</code>, <code>epsilon</code>, <code>folder</code> and <code>mask</code>. The example uses IP2P for model-specific methods; change or duplicate those entries for actual FLUX or SD1.5 conditions. Do not invent a source model. DiffVax uses <code>model_agnostic</code>: keep just one entry per configuration, not one per target editor or epsilon. DiffVax has no epsilon constraint; set its epsilon to null. A genuinely unconstrained/unknown budget must be <code>null</code>.</p>
+<p>Default expected files are <code>FOLDER/human/image.png</code>, <code>FOLDER/animal/image.png</code> and <code>FOLDER/object/image.png</code>. The original and protected names match. If a protected name differs, change <code>pattern</code>, for example <code>{category}/protected_{stem}.png</code>. For a flat folder use <code>{name}</code> only when original filenames are unique across categories. No fuzzy filename matching is performed.</p>
+<p><code>clean_root</code> points to the exact originals used to create these protections. <code>prompt_root</code> points to the existing <code>run_log_human.csv</code>, <code>run_log_animal.csv</code> and <code>run_log_object.csv</code>, each containing <code>filename,prompt</code> rows. Relative config paths are resolved from the JSON file's directory. No original or protected image is resized or clipped.</p>
+<h2>2. Build the CSV automatically, then import</h2>
+<p>From the extracted package folder, with the environment activated:</p>
+<pre><code class="language-bash">python -m reviewlab prepare-folders --config configs/existing_folders.json --out prepared_study
+python -m reviewlab import --manifest prepared_study/manifest.json --csv prepared_study/import.csv --out runs/existing
+export STUDY_MANIFEST=&quot;$(pwd)/prepared_study/manifest.json&quot;
+</code></pre>
+<p>This selects 70 human,15 animal,15 object originals common to applicable folder entries within each category. It creates:</p>
+<ul>
+<li><code>prepared_study/manifest.json</code>: the shared image list and prompts.</li>
+<li><code>prepared_study/import.csv</code>: method/model/epsilon labels and matched file paths.</li>
+<li><code>prepared_study/folder_audit.csv</code>: missing or invalid pairs.</li>
+</ul>
+<p>If too few valid common images exist, it stops without creating a partial study. Inspect the audit, correct the configuration and use a fresh output folder. An intentionally smaller study can use <code>--counts HUMAN ANIMAL OBJECT</code>; document that change. Selection is seeded, not based on protection results. Pair checks cannot prove historical provenance: supply the actual originals, not merely same-sized files.</p>
+<p>The import CSV contains absolute paths, so import on the machine where those paths exist. Then copy the complete <code>prepared_study</code> and <code>runs/existing</code> directories to the other machine. The study manifest uses relative clean paths and the imported records are portable with their assets.</p>
+<h2>3. Generate only the new methods</h2>
+<p>Run the existing smoke tests before full work. The smoke scripts generate tiny temporary Hmin/Hmax cases for integration testing; this does not require regenerating your full existing protections.</p>
+<p>Machine 1:</p>
+<pre><code class="language-bash">bash scripts/smoke_gpu.sh &quot;$STUDY_MANIFEST&quot;
+python -m reviewlab generate --manifest &quot;$STUDY_MANIFEST&quot; --source ip2p --methods pca_minus,pca_plus --epsilon 8 16 --out runs/pca/ip2p
+python -m reviewlab generate --manifest &quot;$STUDY_MANIFEST&quot; --source ip2p --include-editshield --methods editshield_eot_c_official --out runs/editshield
+python -m reviewlab edit --roots runs/existing runs/pca/ip2p runs/editshield --out runs/comparison/ip2p --target ip2p --precision fp16 --steps 50 --guidance 7.5 --image-guidance 1.5 --seeds 0 1 2
+python -m reviewlab metrics --roots runs/existing runs/pca/ip2p runs/editshield runs/comparison/ip2p --out runs/comparison/ip2p
+</code></pre>
+<p>Machine 2:</p>
+<pre><code class="language-bash">bash scripts/smoke_flux_direct.sh &quot;$STUDY_MANIFEST&quot;
+python -m reviewlab generate --manifest &quot;$STUDY_MANIFEST&quot; --source flux --methods pca_minus,pca_plus --epsilon 8 16 --out runs/pca/flux
+python -m reviewlab edit --roots runs/existing runs/pca/flux --out runs/comparison/flux --target flux --precision nf4 --steps 28 --guidance 3.5 --seeds 0 1 2
+python -m reviewlab metrics --roots runs/existing runs/pca/flux runs/comparison/flux --out runs/comparison/flux
+</code></pre>
+<p>These edit commands evaluate all supplied existing protections on each target. Reports classify actual model-specific source=target conditions as direct, different sources as transfer, and DiffVax as model-agnostic evaluation. A direct FLUX Hmin/Hmax comparison requires existing FLUX Hmin/Hmax inputs; absent inputs are not invented. EditShield stays on its official IP2P optimization and has no declared epsilon. To transfer newly generated IP2P PCA/EditShield to FLUX, copy those complete roots to machine2 and run <code>scripts/machine2_transfer.sh</code> on them.</p>
+<h2>4. Judge last and report</h2>
+<p>After GPU editing finishes, use the roots that exist on that machine:</p>
+<pre><code class="language-bash"># Machine 1
+python -m reviewlab judge --roots runs/comparison/ip2p --out runs/judged/ip2p --quantized
+python -m reviewlab report --roots runs/existing runs/pca/ip2p runs/editshield runs/comparison/ip2p runs/judged/ip2p --out reports/comparison/ip2p
+
+# Machine 2
+python -m reviewlab judge --roots runs/comparison/flux --out runs/judged/flux --quantized
+python -m reviewlab report --roots runs/existing runs/pca/flux runs/comparison/flux runs/judged/flux --out reports/comparison/flux
+</code></pre>
+<p>Open the report's <code>index.html</code>. The same DiffVax protection IDs are reused on both editors, with distinct target-edit records. All eight metrics and source/method/epsilon folder labels remain.</p>
+<p>The objective, target, removal, diagnostic and human-study commands remain available. For all-method removal, use <code>runs/existing runs/pca/ip2p runs/editshield</code> as source roots instead of regenerating Hmin/Hmax. For diagnostics including DiffVax, choose an explicit common encoder such as <code>--encoder ip2p</code>; <code>--encoder source</code> cannot choose a single source encoder for a model-agnostic method.</p>
+<p>DiffusionGuard entries in the template have categories=["human"] and mask="mask". No animal/object DiffusionGuard files are required. Use COMPLETE_RUN_GUIDE.html for all current commands.</p>
