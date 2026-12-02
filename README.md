@@ -152,7 +152,6 @@ See [`COMPLETE_RUN_GUIDE.html`](COMPLETE_RUN_GUIDE.html) for the full sequence, 
 
 ---
 <!-- 
-
 ## Outputs
 
 | Report | Path |
