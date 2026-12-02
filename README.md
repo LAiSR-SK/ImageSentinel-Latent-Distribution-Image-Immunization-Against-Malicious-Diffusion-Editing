@@ -26,8 +26,6 @@ The study compares protection methods on a frozen 100-image cohort (70 human, 15
 | Method | Description |
 |---|---|
 | **Hmin / Hmax** | The ImagePatriot cross-entropy objective with its original PGD implementation (100 steps, base step size 1/255) |
-| **PCA- / PCA+** | Posterior Collapse Attack, using the author loss and attack loop at epsilon 8/255 or 16/255 |
-| **EditShield EOT-C** | The released EditShield EOT-C loop (Adam, 30 steps), with no hard epsilon constraint, reported separately |
 | **DiffPure** | The author DDPM / GuidedDiffusion sampler, used as a purification (removal) test |
 | **Ablations** | Objective/component controls (both KL directions, prior vs. clean reference, mean-only / variance-only / joint terms) and target-distribution controls |
 
